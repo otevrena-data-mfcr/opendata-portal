@@ -1,8 +1,8 @@
 .simple-card {
-  background-color: $light;
+  background-color: var(--color-bg-subtle);
   
   display: block;
-  color: $black;
+  color: var(--color-text);
   border-radius: 2px;
   padding: 20px;
   p {

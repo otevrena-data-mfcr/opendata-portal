@@ -4,19 +4,19 @@
   // @extend .bg-light;
 
   .hero {
-    color: $white;
+    color: var(--color-on-primary);
     background-image: url("/assets/images/mf.jpg");
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
-    background-color: $blue;
+    background-color: var(--color-primary);
     position: relative;
 
     h1 {
-      font-size: calc(30px + 2.2vw);
+      @include type(display-small);
       text-transform: uppercase;
+      color: inherit;
       text-shadow: $shadow;
-      font-weight: bold;
     }
   }
 
@@ -48,19 +48,19 @@
 
     .stats {
       text-align: center;
-      font-size: calc(10px + 0.3vw);
-      color: $darkGrey;
-      background-color: rgba(255, 255, 255, 0.7);
+      @include type(body-medium);
+      color: var(--color-text);
+      background-color: color-mix(in srgb, var(--color-card) 85%, transparent);
       // border-radius: 5px;
 
       .number {
-        @include headingFont;
-        font-size: calc(12px + 1.5vw);
+        @include type(headline-medium);
+        color: var(--color-heading);
         vertical-align: middle;
       }
 
       a:hover .number {
-        color: $blue;
+        color: var(--color-link);
       }
     }
   }
@@ -72,7 +72,7 @@
       }
     }
     .button:hover {
-      background-color: $lightBlue;
+      background-color: var(--color-primary-hover);
       transition: background-color 200ms;
     }
   }
@@ -88,7 +88,7 @@
   }
 
   .news {
-    border-left: 1px solid #eee;
+    border-left: 1px solid var(--color-border);
   }
 
   .topics {
@@ -100,7 +100,7 @@
       transition: background-color 200ms;
 
       h3 {
-        border-bottom: 1px solid $white;
+        border-bottom: 1px solid var(--color-bg);
       }
       p {
         text-align: left;

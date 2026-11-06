@@ -27,6 +27,11 @@
   --color-hover-line: #cee3f4; /* hover podtržení v navigaci (--hover-line) */
   --color-focus: #007bff; /* focus obrys 2 px, offset 2 px (--focus) */
 
+  /* Text a ikony na barevných plochách (obdoba onPrimary v Material 3) */
+  --color-on-primary: #ffffff; /* text na primárním tlačítku */
+  --color-on-footer: #ffffff; /* text v patičce */
+  --color-on-footer-muted: #cee3f4; /* odkazy a méně důležitý text v patičce */
+
   /* Štítky formátů dat (skupiny: tabulky / strojově čitelné / dokumenty a ostatní) */
   --fmt-table-bg: #e2f6e3; --fmt-table-fg: #2a6b2d;   /* CSV, XLSX, XLS */
   --fmt-machine-bg: #f2f6fc; --fmt-machine-fg: #0e3578; /* JSON, XML, RDF, JSON-LD */
@@ -48,6 +53,32 @@
   --container-max: 1232px; /* včetně 24px vnitřního okraje vlevo i vpravo */
   --section-pad-y: 72px; --section-pad-y-mobile: 48px; --gap: 24px;
   --breakpoint-mobile: 760px; /* pod touto šířkou mobilní rozložení */
+
+  /* Typografické role (obdoba Material 3 Typography).
+     Hodnota je zkratka vlastnosti font: váha velikost/řádkování písmo.
+     Použití: font: var(--type-body-medium); role nezávisí na úrovni nadpisu (h1–h6). */
+  --type-display-small: 700 48px/1.12 var(--font-family); /* H1 v hero úvodní stránky */
+  --type-headline-large: 700 40px/1.15 var(--font-family); /* H1 stránky */
+  --type-headline-medium: 700 32px/1.2 var(--font-family); /* H2 sekce */
+  --type-headline-small: 500 24px/1.4 var(--font-family); /* podtitulek hero, menší nadpisy */
+  --type-title-large: 500 20px/1.3 var(--font-family); /* název karty */
+  --type-title-medium: 500 18px/1.3 var(--font-family); /* název položky, mezititulek */
+  --type-title-small: 500 16px/1.3 var(--font-family); /* malý nadpis, název v seznamu */
+  --type-body-large: 400 18px/1.5 var(--font-family); /* perex, zvýrazněný text */
+  --type-body-medium: 400 16px/1.5 var(--font-family); /* základní text */
+  --type-body-small: 400 14px/1.5 var(--font-family); /* metadata, data, poznámky */
+  --type-label-large: 500 16px/1.25 var(--font-family); /* tlačítka, navigace */
+  --type-label-medium: 500 14px/1.25 var(--font-family); /* štítky, záložky */
+  --type-label-small: 500 12px/1.25 var(--font-family); /* štítky formátů dat */
+}
+
+/* Mobilní velikosti nadpisů (pod 760 px) */
+@media (max-width: 760px) {
+  :root {
+    --type-display-small: 700 32px/1.12 var(--font-family);
+    --type-headline-large: 700 32px/1.15 var(--font-family);
+    --type-headline-medium: 700 24px/1.2 var(--font-family);
+  }
 }
 
 .dark, [data-theme="dark"] {
@@ -75,6 +106,9 @@
   --color-hover-bg: #102657;
   --color-hover-line: #3771b8;
   --color-focus: #9ec8e9;
+  --color-on-primary: #ffffff;
+  --color-on-footer: #ffffff;
+  --color-on-footer-muted: #cee3f4;
   --fmt-table-bg: #0d260f; --fmt-table-fg: #9bda9e;
   --fmt-machine-bg: #0c1838; --fmt-machine-fg: #cee3f4;
   --fmt-doc-bg: #1b2440; --fmt-doc-fg: #d1d1d1;

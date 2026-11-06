@@ -30,10 +30,10 @@
       position: relative;
     }
     .input_prompt {
-      color: $accentBlue;
+      color: var(--color-link);
     }
     .output_prompt {
-      color: $accentRed;
+      color: var(--status-error-fg);
     }
     .text_cell_render {
       padding-left: 0;

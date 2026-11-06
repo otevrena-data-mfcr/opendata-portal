@@ -14,7 +14,7 @@
 .table > thead + tbody > tr:first-child {
   > td,
   > th {
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--color-border);
   }
 }
 
@@ -27,6 +27,5 @@
 }
 
 .badge {
-  @include baseFont;
   font-weight: bold;
 }

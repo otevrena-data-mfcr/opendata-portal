@@ -1,36 +1,27 @@
-$blue: #093d93;
-$lightBlue: #009feb;
+// Colors, typography and sizes live in assets/styles/tokens.css (CSS custom properties,
+// shared with the catalog project). Use them directly: color: var(--color-text).
+// Typography roles: @include type(body-medium), see typography.scss.
+
+// --- Bootstrap 4 compile-time values ---------------------------------------------------
+// Bootstrap does color math (darken, mix, rgba) while compiling, which doesn't work with
+// CSS variables. These literals mirror the light-mode tokens and exist only for that math.
+// Runtime colors, including dark mode, are set from tokens in bootstrap-theme.scss.
 $white: #fff;
 $black: #000;
-$grey: #777;
-$darkGrey: #333;
-$lightGrey: #f9f9f9;
+$primary: #00469b; // --color-primary
+$secondary: #2a6b2d; // --color-success
+$link-color: #00469b; // --color-link
+$link-hover-color: #0e3578; // --color-primary-hover
 
-$link-color: #093d93;
+// Bootstrap values that are used as plain CSS values, so tokens work here directly
+$body-bg: var(--color-bg);
+$body-color: var(--color-text);
+$font-family-base: var(--font-family);
+$headings-color: var(--color-heading);
+$text-muted: var(--color-text-subtle);
+$border-color: var(--color-border);
+$pre-color: var(--color-text);
 
-$accentBlue: #0087c8;
-$accentGreen: #00a5a5;
-$accentRed: #e12323;
-$accentPurple: #7d5d9f;
-
-$primary: $accentBlue;
-$secondary: $accentGreen;
-
+// --- Legacy layout values (to be replaced during the redesign) --------------------------
 $shadow: 0 0 8px rgba(0, 0, 0, 0.5);
-$shadow-light: 0 0 5px rgba(0, 0, 0, 0.1);
-
 $borderRadius: 2px;
-
-// $baseFont: Arial, Helvetica, sans-serif;
-@mixin baseFont {
-  // font-family: Slack-Lato, "Helvetica Neue", Helvetica, sans-serif;
-  font-family: "Inter", sans-serif;
-  font-weight: 350;
-  @supports (font-variation-settings: normal) {
-    font-family: "Inter var", sans-serif;
-  }
-}
-
-@mixin headingFont {
-  font-family: TeutonNormal, Arial, Helvetica, sans-serif;
-}

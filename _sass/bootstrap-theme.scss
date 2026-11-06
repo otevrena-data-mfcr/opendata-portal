@@ -1,0 +1,198 @@
+// Runtime colors for Bootstrap 4 components, taken from tokens.css so they follow dark mode.
+// Bootstrap itself is compiled with literal colors (see variables.scss); these rules override
+// the parts the portal uses. Remove them together with Bootstrap.
+
+:root {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark; // native scrollbars, form controls
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-link);
+
+  &:hover {
+    color: var(--color-link);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+hr {
+  border-top-color: var(--color-border);
+}
+
+// Utilities
+.bg-light {
+  background-color: var(--color-bg-subtle) !important;
+}
+.bg-white {
+  background-color: var(--color-bg) !important;
+}
+.text-muted {
+  color: var(--color-text-subtle) !important;
+}
+.border,
+.border-top,
+.border-bottom {
+  border-color: var(--color-border) !important;
+}
+
+// Buttons
+.btn-primary {
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+
+  &:hover,
+  &:focus,
+  &:not(:disabled):not(.disabled):active {
+    color: var(--color-on-primary);
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+  }
+}
+
+.btn-outline-primary {
+  color: var(--color-link);
+  border-color: var(--color-primary);
+
+  &:hover,
+  &:not(:disabled):not(.disabled):active {
+    color: var(--color-link);
+    background-color: var(--color-outline-hover);
+    border-color: var(--color-primary);
+  }
+}
+
+.btn-link {
+  color: var(--color-link);
+}
+
+// Badges (story tags)
+.badge-secondary {
+  color: var(--color-heading-alt);
+  background-color: var(--color-bg-accent-soft);
+}
+
+// Forms
+.form-control {
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border-color: var(--color-border-strong);
+
+  &:hover {
+    border-color: var(--color-border-input-hover);
+  }
+  &:focus {
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border-color: var(--color-focus);
+    box-shadow: none;
+  }
+  &::placeholder {
+    color: var(--color-text-subtle);
+  }
+}
+
+// Cards, lists, dropdowns
+.card,
+.list-group-item,
+.dropdown-menu {
+  color: var(--color-text);
+  background-color: var(--color-card);
+  border-color: var(--color-border);
+}
+.dropdown-item {
+  color: var(--color-text);
+
+  &:hover,
+  &:focus {
+    color: var(--color-text);
+    background-color: var(--color-hover-bg);
+  }
+}
+
+// Tabs and navigation
+.nav-tabs {
+  border-bottom-color: var(--color-border);
+
+  .nav-link {
+    color: var(--color-link);
+
+    &:hover {
+      border-color: var(--color-border) var(--color-border) transparent;
+    }
+    &.active {
+      color: var(--color-heading);
+      background-color: var(--color-bg);
+      border-color: var(--color-border) var(--color-border) var(--color-bg);
+    }
+  }
+}
+.navbar-light .navbar-nav .nav-link {
+  color: var(--color-text);
+
+  &:hover,
+  &.active {
+    color: var(--color-link);
+  }
+}
+
+// Tables
+.table {
+  color: var(--color-text);
+
+  th,
+  td,
+  thead th {
+    border-color: var(--color-border);
+  }
+}
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: var(--color-bg-subtle);
+}
+.table-hover tbody tr:hover {
+  color: var(--color-text);
+  background-color: var(--color-hover-bg);
+}
+
+// Code
+code {
+  color: var(--color-heading-alt);
+}
+pre {
+  color: var(--color-text);
+}
+
+// Alerts
+.alert-warning {
+  color: var(--status-warn-fg);
+  background-color: var(--status-warn-bg);
+  border-color: var(--status-warn-bg);
+}
+.alert-danger {
+  color: var(--status-error-fg);
+  background-color: var(--status-error-bg);
+  border-color: var(--status-error-border);
+}
+.alert-success {
+  color: var(--status-ok-fg);
+  background-color: var(--status-ok-bg);
+  border-color: var(--status-ok-bg);
+}
+.alert-info,
+.alert-primary {
+  color: var(--color-heading-alt);
+  background-color: var(--color-bg-tint);
+  border-color: var(--color-border-soft);
+}
