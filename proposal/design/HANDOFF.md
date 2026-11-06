@@ -2,6 +2,8 @@
 
 Tento projekt obsahuje **web portálu**: úvodní stránku, Průvodce daty, články, Návody a analýzy, API, vyhledávání a textové stránky. **Katalog datových sad** (výpis, detail datové sady, nadřazená datová sada) je **samostatný projekt** – oba ale musí vypadat jako jeden web (stejná hlavička, patička, barvy, tmavý režim).
 
+> **Poznámka z implementace:** katalog je webová komponenta `<opendata-catalog>`, kterou portál vkládá do své stránky `/catalog` (`catalog/index.html`). Hlavičku a patičku katalogu tedy dodává portál a v projektu katalogu se neimplementují; komponenta je navíc sdílená s dalšími organizacemi. V projektu katalogu se řeší jen vnitřek komponenty (výpis, detail datové sady) – barvy z tokenů a tmavý režim.
+
 ## 0. První úkol
 
 **Loga MF:** v návrhu jsou obě loga (světlé i negativní) jen jako PNG v `design/shared/assets/`. Stáhnout oficiální **SVG obou verzí z brandcloudu** a použít je.
@@ -40,7 +42,7 @@ Tento projekt obsahuje **web portálu**: úvodní stránku, Průvodce daty, čl�
 
 Katalog běží jinde (projekt katalogu), odkazy z webu na něj: `/katalog`, detail datové sady, nadřazená datová sada.
 
-## 4. Společné prvky (stejné i v katalogu)
+## 4. Společné prvky (portál je dodává i stránce katalogu)
 
 **Hlavička**
 - Logo + „Portál otevřených dat“ → úvodní stránka (`aria-label="Portál otevřených dat Ministerstva financí – úvodní stránka"`).

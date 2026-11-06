@@ -1,6 +1,6 @@
 # Portál otevřených dat MF – web
 
-Nový web portálu data.mf.gov.cz (úvod, Průvodce daty, články, Návody a analýzy, API, vyhledávání, textové stránky, 404). Katalog datových sad je samostatný projekt se stejným vzhledem.
+Nový web portálu data.mf.gov.cz (úvod, Průvodce daty, články, Návody a analýzy, API, vyhledávání, textové stránky, 404). Katalog datových sad je samostatný projekt (webová komponenta) se stejným vzhledem; na portálu je vložený do stránky `/catalog`.
 
 - Specifikace: `design/HANDOFF.md` – **přečíst před prací**.
 - Návrh stránek (prototypy z Claude Design, ne produkční kód): `design/navrh/*.dc.html`.
@@ -16,4 +16,4 @@ Nový web portálu data.mf.gov.cz (úvod, Průvodce daty, články, Návody a an
 - Mobilní zlom 760 px; stránky musí fungovat od 320 px šířky.
 - Loga MF jsou v návrhu jen PNG – **použít oficiální SVG z brandcloudu** (světlé i negativní).
 - Nevymýšlet obsah: texty v `[hranatých závorkách]` jsou zástupné a doplní je MF.
-- Hlavička a patička musí být **shodné s druhým projektem** (portál / katalog) – při změně upravit oba.
+- Hlavičku a patičku dodává **jen portál**: stránka katalogu (`/catalog`) je stránka portálu, do které je vložená webová komponenta `<opendata-catalog>` z projektu katalogu. Komponenta hlavičku ani patičku nemá a mít nemá (používají ji i jiné organizace). V projektu katalogu se řeší jen vzhled vnitřku komponenty (tokeny, tmavý režim).
