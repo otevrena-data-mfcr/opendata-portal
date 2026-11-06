@@ -1,4 +1,5 @@
-FROM jekyll/jekyll as build
+# Připnutá verze: Gemfile.lock je z roku 2020 a nefunguje s Ruby 3.4 v jekyll/jekyll:latest
+FROM jekyll/jekyll:4.2.0 as build
 
 WORKDIR /srv/app
 RUN chmod 777 .
