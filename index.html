@@ -79,7 +79,7 @@ redirect_from:
 </div>
 
 <script type="text/javascript">
-  $.get("{{site.site_url}}/stats/stats.json").then(function (data) {
+  $.get("/stats/stats.json").then(function (data) {
     $("#stats-publishers").text(data.publishers.toLocaleString("cs"));
     $("#stats-datasets").text(data.datasets.toLocaleString("cs"));
 

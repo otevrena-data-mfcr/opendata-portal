@@ -4,3 +4,4 @@ data
 _site
 proposal/
 .DS_Store
+stats/stats.json
