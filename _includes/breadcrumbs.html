@@ -1,0 +1,32 @@
+{%- comment -%}
+  Breadcrumbs, always starting with "Úvod" (HANDOFF.md, section 4). Not used on the homepage.
+  Parameters: title (current page, default page.title). A shorter label for the current page
+  can be set in front matter as breadcrumb_title (e.g. "API" for a long H1).
+
+  The trail is derived from the URL and _data/navigation.yml: a page under a menu section
+  (e.g. /api/ares.html under /api) gets that section as the middle crumb.
+  Override in front matter when needed:
+    breadcrumbs:
+      - title: Průvodce daty
+        url: /pruvodce-daty
+{%- endcomment -%}
+{%- assign current = page.breadcrumb_title | default: include.title | default: page.title -%}
+<nav class="breadcrumbs" aria-label="Drobečková navigace">
+  <ol class="breadcrumbs__list">
+    <li class="breadcrumbs__item"><a href="/" class="breadcrumbs__link">Úvod</a>{% include icons/chevron-right.svg %}</li>
+    {%- if page.breadcrumbs %}
+    {%- for crumb in page.breadcrumbs %}
+    <li class="breadcrumbs__item"><a href="{{ crumb.url }}" class="breadcrumbs__link">{{ crumb.title }}</a>{% include icons/chevron-right.svg %}</li>
+    {%- endfor %}
+    {%- else %}
+    {%- for item in site.data.navigation %}
+    {%- assign prefix = item.url | append: "/" %}
+    {%- assign start = page.url | slice: 0, prefix.size %}
+    {%- if start == prefix and page.url != prefix %}
+    <li class="breadcrumbs__item"><a href="{{ item.url }}" class="breadcrumbs__link">{{ item.title }}</a>{% include icons/chevron-right.svg %}</li>
+    {%- endif %}
+    {%- endfor %}
+    {%- endif %}
+    <li class="breadcrumbs__item" aria-current="page">{{ current }}</li>
+  </ol>
+</nav>

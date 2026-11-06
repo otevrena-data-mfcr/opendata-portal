@@ -13,21 +13,6 @@ main {
   @extend .px-xl-5;
 }
 
-.hero {
-  color: var(--color-heading);
-  background-color: var(--color-bg-tint);
-
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  position: relative;
-
-  h1 {
-    @include type(headline-large);
-    margin: 0;
-  }
-}
-
 .sidebar {
   .title {
     @extend h1;

@@ -31,6 +31,18 @@ hr {
   border-top-color: var(--color-border);
 }
 
+// Layout: align Bootstrap's container with the header, page header and footer
+.container {
+  max-width: var(--container-max);
+  padding-right: 24px;
+  padding-left: 24px;
+
+  @media (max-width: 760px) {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
+
 // Utilities
 .bg-light {
   background-color: var(--color-bg-subtle) !important;

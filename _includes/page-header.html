@@ -1,0 +1,17 @@
+{%- comment -%}
+  Page header: light blue band with breadcrumbs, H1 and an optional perex
+  (proposal/design/navrh/Api.dc.html, Navody.dc.html). Used on all pages except the homepage.
+  Parameters: title (default page.title), perex (default page.perex).
+  Styles: _sass/components/page-header.scss.
+{%- endcomment -%}
+{%- assign title = include.title | default: page.title -%}
+{%- assign perex = include.perex | default: page.perex -%}
+<section class="page-header">
+  <div class="page-header__inner">
+    {% include breadcrumbs.html title=title %}
+    <h1 class="page-header__title">{{ title }}</h1>
+    {%- if perex %}
+    <p class="page-header__perex">{{ perex }}</p>
+    {%- endif %}
+  </div>
+</section>
