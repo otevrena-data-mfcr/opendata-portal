@@ -7,32 +7,7 @@ redirect_from:
 ---
 
 <div class="frontpage">
-  <div class="hero py-5">
-    <div class="container-fluid">
-      <h1 class="my-md-3 text-center">Otevřená data Ministerstva financí</h1>
-
-      <div class="mb-3 mt-5">
-        <div class="ribbon" id="stats">
-          <div class="container">
-            <div class="row py-3 stats">
-              <div class="col">
-                <div class="number" id="stats-publishers">?</div>
-                <span id="stats-publishers-text">organizací</span>
-              </div>
-              <div class="col">
-                <div class="number" id="stats-datasets">?</div>
-                datových sad
-              </div>
-              <div class="col">
-                <div class="number" id="stats-size">?</div>
-                GB dat
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  {% include frontpage/hero.html %}
 
   <div class="container py-5 mb-5">
     <div class="row hot mb-5">
@@ -78,19 +53,3 @@ redirect_from:
   </div>
 </div>
 
-<script type="text/javascript">
-  $.get("/stats/stats.json").then(function (data) {
-    $("#stats-publishers").text(data.publishers.toLocaleString("cs"));
-    $("#stats-datasets").text(data.datasets.toLocaleString("cs"));
-
-    let publishersText = "organizací";
-    if (data.publishers >= 1 && data.publishers <= 4) publishersText = "organizace";
-    $("#stats-publishers-text").text(publishersText);
-
-    const bytes = Math.round(data.bytes / Math.pow(10, 7)) / 100;
-    $("#stats-size").text(bytes.toLocaleString("cs", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-
-    const date = new Date(data.timestamp);
-    $("#stats").attr("title", "Naposledy aktualizováno " + (date.valueOf() ? date.toLocaleString() : data.timestamp));
-  });
-</script>

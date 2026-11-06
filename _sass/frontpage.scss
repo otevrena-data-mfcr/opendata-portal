@@ -3,68 +3,6 @@
 .frontpage {
   // @extend .bg-light;
 
-  .hero {
-    color: var(--color-on-primary);
-    background-image: url("/assets/images/mf.jpg");
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-color: var(--color-primary);
-    position: relative;
-
-    h1 {
-      @include type(display-small);
-      text-transform: uppercase;
-      color: inherit;
-      text-shadow: $shadow;
-    }
-  }
-
-  .hero > * {
-    position: relative;
-  }
-
-  .hero::before {
-    content: " ";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(0, 0, 0, 0.1);
-  }
-
-  .ribbon {
-    // background-color: $white;
-    // box-shadow: $shadow;
-    position: relative;
-
-    a {
-      color: inherit;
-    }
-    a:hover {
-      text-decoration: none;
-    }
-
-    .stats {
-      text-align: center;
-      @include type(body-medium);
-      color: var(--color-text);
-      background-color: color-mix(in srgb, var(--color-card) 85%, transparent);
-      // border-radius: 5px;
-
-      .number {
-        @include type(headline-medium);
-        color: var(--color-heading);
-        vertical-align: middle;
-      }
-
-      a:hover .number {
-        color: var(--color-link);
-      }
-    }
-  }
-
   .hot {
     .btn {
       h3 {

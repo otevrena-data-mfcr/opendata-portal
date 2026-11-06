@@ -1,0 +1,88 @@
+{%- comment -%}
+  Homepage hero (proposal/design/navrh/Main.dc.html, variant "fotka do ztracena", 3 stats).
+  Styles: _sass/components/home-hero.scss. Stats come from /stats/stats.json
+  (locally: create stats/stats.json, it is git-ignored).
+{%- endcomment -%}
+<section class="home-hero">
+  <div class="home-hero__photo">
+    {%- comment -%} Photo rights still to be verified (HANDOFF.md, section 7) {%- endcomment %}
+    <img src="/assets/images/hero-foto.jpg" alt="Budova Ministerstva financí s českou vlajkou" class="home-hero__img" width="1200" height="630">
+  </div>
+
+  <div class="home-hero__inner">
+    <div class="home-hero__text">
+      <h1 class="home-hero__title">Otevřená data<br>Ministerstva financí</h1>
+      <p class="home-hero__subtitle">Data o hospodaření státu a veřejných financích</p>
+      <p class="home-hero__lead">Prozkoumejte otevřená data Ministerstva financí, vyhledejte datové sady a využijte je pro vlastní analýzy.</p>
+      <div class="home-hero__buttons">
+        <a href="/catalog" class="button button--primary button--large">
+          {% include icons/database.svg %}
+          Procházet katalog datových sad
+        </a>
+        <a href="/stories" class="button button--outline button--large">
+          {% include icons/book.svg %}
+          Jak pracovat s daty?
+        </a>
+      </div>
+    </div>
+
+    <div class="home-hero__side">
+      <div class="home-hero__stats" id="home-stats">
+        <div class="home-hero__stat">
+          <span class="home-hero__stat-value" data-stat="datasets">–</span>
+          <span class="home-hero__stat-label" data-stat-label="datasets">datových sad</span>
+        </div>
+        <div class="home-hero__stat">
+          <span class="home-hero__stat-value" data-stat="publishers">–</span>
+          <span class="home-hero__stat-label" data-stat-label="publishers">organizací</span>
+        </div>
+        <div class="home-hero__stat">
+          <span class="home-hero__stat-value"><span data-stat="size">–</span><span class="home-hero__stat-unit">GB</span></span>
+          <span class="home-hero__stat-label">objem dat</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById("home-stats");
+    if (!root || !window.fetch) return;
+
+    // Czech plural forms: 1 / 2–4 / 0 and 5+
+    function plural(n, one, few, many) {
+      return n === 1 ? one : n >= 2 && n <= 4 ? few : many;
+    }
+    function set(name, text) {
+      var el = root.querySelector('[data-stat="' + name + '"]');
+      if (el) el.textContent = text;
+    }
+    function setLabel(name, text) {
+      var el = root.querySelector('[data-stat-label="' + name + '"]');
+      if (el) el.textContent = text;
+    }
+
+    fetch("/stats/stats.json")
+      .then(function (response) {
+        if (!response.ok) throw new Error(response.status);
+        return response.json();
+      })
+      .then(function (data) {
+        set("datasets", data.datasets.toLocaleString("cs"));
+        setLabel("datasets", plural(data.datasets, "datová sada", "datové sady", "datových sad"));
+
+        set("publishers", data.publishers.toLocaleString("cs"));
+        setLabel("publishers", plural(data.publishers, "organizace", "organizace", "organizací"));
+
+        var gigabytes = Math.round(data.bytes / Math.pow(10, 7)) / 100;
+        set("size", gigabytes.toLocaleString("cs", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+
+        var date = new Date(data.timestamp);
+        root.title = "Naposledy aktualizováno " + (date.valueOf() ? date.toLocaleString("cs") : data.timestamp);
+      })
+      .catch(function () {
+        // Keep the "–" placeholders when the stats are not available
+      });
+  })();
+</script>
