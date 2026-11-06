@@ -28,46 +28,6 @@ main {
   }
 }
 
-header {
-  // position: fixed;
-  // left: 0;
-  // top: 0;
-  // right: 0;
-
-  padding: 10px 0;
-
-  background-color: var(--color-bg);
-  z-index: 1000;
-  // box-shadow: $shadow;
-
-  .navbar {
-    padding-left: 0;
-    padding-right: 0;
-  }
-  
-  .navbar-brand {
-    a:hover {
-      text-decoration: none;
-    }
-  }
-
-  .navbar-nav {
-    flex-grow: 1;
-  }
-
-  .search {
-    width: 100%;
-  }
-
-  @include media-breakpoint-up(md) {
-    .search {
-      width: 300px;
-    }
-  }
-
-  min-height: 60px;
-}
-
 footer {
   // position: fixed;
   // left: 0;

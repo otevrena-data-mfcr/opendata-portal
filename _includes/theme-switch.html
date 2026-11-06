@@ -1,0 +1,14 @@
+{%- comment -%}
+  Dark mode switch (logic in assets/scripts/theme.js).
+  label=true shows the text "Tmavý režim" next to the switch (mobile menu);
+  otherwise the switch is labelled only by aria-label.
+{%- endcomment -%}
+<button type="button" class="theme-switch{% if include.label %} theme-switch--labelled{% endif %}" role="switch" aria-checked="false"{% unless include.label %} aria-label="Tmavý režim"{% endunless %} data-theme-toggle>
+  {%- if include.label %}<span class="theme-switch__label">Tmavý režim</span>{% endif -%}
+  <span class="theme-switch__track" aria-hidden="true">
+    <span class="theme-switch__knob">
+      {% include icons/sun.svg %}
+      {% include icons/moon.svg %}
+    </span>
+  </span>
+</button>

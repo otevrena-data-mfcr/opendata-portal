@@ -307,7 +307,6 @@ WHERE
   const urlParams = new URLSearchParams(window.location.search);
   const needle = urlParams.get('q');
 
-  $(".search input").val(needle);
   $("h1").text("Vyhledávání: " + needle);
 
   if (needle) search(needle);

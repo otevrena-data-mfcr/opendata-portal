@@ -1,0 +1,13 @@
+# Main navigation (header, mobile menu).
+# Order and labels follow proposal/design/HANDOFF.md. "Úvod" is intentionally missing (the logo links there).
+# URLs marked "planned" don't exist yet; they come with the new pages from the proposal.
+- title: Katalog datových sad
+  url: /catalog # planned: /katalog
+- title: Průvodce daty
+  url: /pruvodce-daty # planned page
+- title: Návody a analýzy
+  url: /stories # planned: /navody-a-analyzy
+- title: API
+  url: /api
+- title: O portálu
+  url: /o-portalu # planned page

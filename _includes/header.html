@@ -1,36 +1,54 @@
-<header>
-  <div class="container">
-    <nav class="navbar navbar-expand-lg">
-      <div class="navbar-brand text-uppercase">
-        <button class="navbar-toggler order-first" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-          <img src="/assets/images/menu-24px.svg">
-        </button>
-        <a href="/" class="mr-5">
-          <!-- <span class="d-inline d-md-none">{{ site.title_short }}</span>
-        <span class="d-none d-md-inline">{{ site.title }}</span> -->
-          <img src="/assets/images/opendata.png" alt="Logo otevřených dat MF">
-        </a>
+{%- comment -%}
+  Site header. The portal also wraps the catalog page (/catalog), so this is the only header;
+  the catalog component (opendata-catalog) has none.
+  Styles: _sass/components/site-header.scss, behavior: assets/scripts/site-header.js,
+  dark mode switch: _includes/theme-switch.html + assets/scripts/theme.js.
+{%- endcomment -%}
+<a href="#obsah" class="skip-link">Přeskočit na obsah</a>
+
+<header class="site-header">
+  <div class="site-header__top">
+    <div class="site-header__bar">
+      <a href="/" class="site-header__logo" aria-label="Portál otevřených dat Ministerstva financí – úvodní stránka">
+        {%- comment -%} Temporary PNG logos; replace with the official SVGs from brandcloud {%- endcomment %}
+        <img src="/assets/images/logo-mf-svetle.png" alt="" class="site-header__logo-img site-header__logo-img--light">
+        <img src="/assets/images/logo-mf-negativ.png" alt="" class="site-header__logo-img site-header__logo-img--dark">
+        <span class="site-header__divider" aria-hidden="true"></span>
+        <span class="site-header__name">Portál otevřených dat</span>
+      </a>
+
+      {% include search-form.html id="header-search" class="site-header__search--desktop" %}
+
+      <div class="site-header__switch--desktop">
+        {% include theme-switch.html %}
       </div>
 
-      <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-        <div class="navbar-nav">
-          <!-- <a class="nav-item nav-link mr-4" href="/">Úvod</a> -->
-          <a class="nav-item nav-link mr-4" href="/stories">Návody a analýzy</a>
-          <!-- <a class="nav-item nav-link mr-4" href="/stories">Analýzy</a> -->
-          <a class="nav-item nav-link mr-4" href="/apps">Aplikace</a>
-          <!-- <a class="nav-item nav-link mr-4" href="https://monitor.statnipokladna.gov.cz">MONITOR Státní pokladny</a> -->
-          <a class="nav-item nav-link mr-4" href="/catalog">Katalog datových sad</a>
-          <a class="nav-item nav-link" href="/api">API</a>
-        </div>
-
-        {% include search.html %}
-
-        <!-- Temporary placement; the toggle gets its final look with the new header -->
-        <button type="button" class="theme-toggle ml-lg-3" role="switch" aria-checked="false" aria-label="Tmavý režim" data-theme-toggle>
-          {% include icons/moon.svg %}
-          {% include icons/sun.svg %}
-        </button>
-      </div>
-    </nav>
+      <button type="button" class="site-header__menu-btn" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mobilni-menu" data-menu-toggle>
+        {% include icons/list.svg %}
+        {% include icons/x-lg.svg %}
+      </button>
+    </div>
   </div>
+
+  <nav id="mobilni-menu" class="site-header__mobile" aria-label="Hlavní navigace" hidden>
+    {% include search-form.html id="mobile-search" class="site-header__search--mobile" %}
+
+    {% for item in site.data.navigation -%}
+    {%- assign prefix = item.url | append: "/" -%}
+    {%- assign start = page.url | slice: 0, prefix.size -%}
+    <a href="{{ item.url }}" class="site-header__mobile-link"{% if page.url == item.url or start == prefix %} aria-current="page"{% endif %}>{{ item.title }}</a>
+    {% endfor %}
+
+    {% include theme-switch.html label=true %}
+  </nav>
+
+  <nav class="site-nav" aria-label="Hlavní navigace">
+    <div class="site-nav__inner">
+      {% for item in site.data.navigation -%}
+      {%- assign prefix = item.url | append: "/" -%}
+      {%- assign start = page.url | slice: 0, prefix.size -%}
+      <a href="{{ item.url }}" class="site-nav__link"{% if page.url == item.url or start == prefix %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+    </div>
+  </nav>
 </header>
