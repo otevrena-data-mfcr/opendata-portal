@@ -2,6 +2,5 @@ data
 
 .jekyll-cache
 _site
-proposal/
 .DS_Store
 stats/stats.json
