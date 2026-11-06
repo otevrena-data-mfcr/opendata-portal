@@ -21,6 +21,7 @@ exclude:
   - docker-compose.prod.yml
   - Dockerfile
   - nginx.conf
+  - proposal
 
 kramdown:
   header_offset: 1
