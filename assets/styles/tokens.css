@@ -31,6 +31,7 @@
   --color-on-primary: #ffffff; /* text na primárním tlačítku */
   --color-on-footer: #ffffff; /* text v patičce */
   --color-on-footer-muted: #cee3f4; /* odkazy a méně důležitý text v patičce */
+  --color-footer-divider: #102657; /* linka nad copyrightem v patičce (--bd-102657) */
 
   /* Štítky formátů dat (skupiny: tabulky / strojově čitelné / dokumenty a ostatní) */
   --fmt-table-bg: #e2f6e3; --fmt-table-fg: #2a6b2d;   /* CSV, XLSX, XLS */
@@ -109,6 +110,7 @@
   --color-on-primary: #ffffff;
   --color-on-footer: #ffffff;
   --color-on-footer-muted: #cee3f4;
+  --color-footer-divider: #0e3578;
   --fmt-table-bg: #0d260f; --fmt-table-fg: #9bda9e;
   --fmt-machine-bg: #0c1838; --fmt-machine-fg: #cee3f4;
   --fmt-doc-bg: #1b2440; --fmt-doc-fg: #d1d1d1;

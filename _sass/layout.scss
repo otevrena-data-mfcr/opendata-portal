@@ -28,34 +28,6 @@ main {
   }
 }
 
-footer {
-  // position: fixed;
-  // left: 0;
-  // bottom: 0;
-  // right: 0;
-  // height: 32px;
-
-  background-color: var(--color-bg-subtle);
-  color: var(--color-text);
-
-  a {
-    color: inherit;
-  }
-  a:hover {
-    color: inherit;
-  }
-  p {
-    margin: 0;
-  }
-
-  .twitter {
-    img {
-      height: 24px;
-      vertical-align: baseline;
-    }
-  }
-}
-
 .sidebar {
   .title {
     @extend h1;
