@@ -367,3 +367,41 @@ $mobile: "(max-width: 760px)";
 #obsah:focus {
   outline: none;
 }
+
+// --- Pinned header (site-header.js) ---------------------------------------------------
+// After scrolling down and back up, the header slides in from the top (full size). Only on
+// viewports at least 600 px high (the script checks the same); on lower ones, e.g. at high
+// zoom, the header stays in the page so it never covers most of the screen.
+$pinned-height: 140px; // desktop: bar (92 px, 64 px logo) + navigation (~47 px)
+$pinned-height-mobile: 77px; // bar with the 48 px logo
+
+@media (min-height: 600px) {
+  // Keep focused elements and anchor targets clear of the pinned header (WCAG 2.4.11)
+  html {
+    scroll-padding-top: $pinned-height;
+
+    @media #{$mobile} {
+      scroll-padding-top: $pinned-height-mobile;
+    }
+  }
+}
+
+.site-header.is-fixed {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  max-height: 100vh; // the mobile menu can be long
+  overflow-y: auto;
+  transform: translateY(-100%);
+  transition: transform 0.2s ease-out;
+
+  &.is-visible {
+    transform: none;
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

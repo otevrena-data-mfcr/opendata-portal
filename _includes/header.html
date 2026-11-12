@@ -3,10 +3,14 @@
   the catalog component (opendata-catalog) has none.
   Styles: _sass/components/site-header.scss, behavior: assets/scripts/site-header.js,
   dark mode switch: _includes/theme-switch.html + assets/scripts/theme.js.
+
+  The wrapper keeps the header's height in the page while the header is pinned to the top
+  (the header slides in when scrolling up, see site-header.js).
 {%- endcomment -%}
 <a href="#obsah" class="skip-link">Přeskočit na obsah</a>
 
-<header class="site-header">
+<div class="site-header-wrap" data-site-header-wrap>
+<header class="site-header" data-site-header>
   <div class="site-header__top">
     <div class="site-header__bar">
       <a href="/" class="site-header__logo" aria-label="Portál otevřených dat Ministerstva financí – úvodní stránka">
@@ -52,3 +56,4 @@
     </div>
   </nav>
 </header>
+</div>
