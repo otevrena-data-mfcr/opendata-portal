@@ -4,9 +4,9 @@
 - title: Katalog datových sad
   url: /catalog # planned: /katalog
 - title: Průvodce daty
-  url: /pruvodce-daty # planned page
+  url: /pruvodce-daty/
 - title: Návody a analýzy
-  url: /stories # planned: /navody-a-analyzy
+  url: /navody-a-analyzy
 - title: API
   url: /api
 - title: O portálu

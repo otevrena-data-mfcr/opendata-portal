@@ -15,20 +15,20 @@ guide:
   - hazard
 
 # "Informační systémy" section. Texts are from the design. The cards lead to the system's
-# detail on the portal (for now the existing topic pages; planned: articles in Průvodce daty).
+# detail on the portal (articles in Průvodce daty).
 systems:
   - title: ARES
     description: Administrativní registr ekonomických subjektů
-    url: /topics/ares
+    url: /pruvodce-daty/ares/
   - title: MONITOR
     description: Rozpočty a hospodaření státu, krajů a obcí
-    url: /topics/monitor
+    url: /pruvodce-daty/monitor/
   - title: Registr dotací
     description: Přehled poskytnutých dotací a návratných finančních výpomocí
-    url: /topics/dotace
+    url: /pruvodce-daty/dotace/
   - title: Faktury a smlouvy
     description: Zveřejněné faktury, smlouvy a objednávky ministerstva
-    url: /topics/hospodareni-mf
+    url: /pruvodce-daty/hospodareni-mf/
 
 # "Naposledy aktualizované datové sady" section: number of rows and the period for the count.
 updates:

@@ -6,9 +6,9 @@
     - title: Katalog datových sad
       url: /catalog # planned: /katalog
     - title: Průvodce daty
-      url: /pruvodce-daty # planned page
+      url: /pruvodce-daty/
     - title: Návody a analýzy
-      url: /stories # planned: /navody-a-analyzy
+      url: /navody-a-analyzy
     - title: API
       url: /api
 
@@ -16,13 +16,13 @@
 - title: Informační systémy
   links:
     - title: ARES
-      url: /topics/ares # planned: article in Průvodce daty
+      url: /pruvodce-daty/ares/
     - title: MONITOR
-      url: /topics/monitor # planned: article in Průvodce daty
+      url: /pruvodce-daty/monitor/
     - title: Registr dotací
-      url: /topics/dotace # planned: article in Průvodce daty
+      url: /pruvodce-daty/dotace/
     - title: Faktury a smlouvy
-      url: /topics/hospodareni-mf # planned: article in Průvodce daty
+      url: /pruvodce-daty/hospodareni-mf/
 
 - title: O portálu
   links:

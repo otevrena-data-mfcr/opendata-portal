@@ -20,7 +20,7 @@
     {%- endfor %}
     {%- else %}
     {%- for item in site.data.navigation %}
-    {%- assign prefix = item.url | append: "/" %}
+    {%- assign prefix = item.url | append: "/" | replace: "//", "/" %}
     {%- assign start = page.url | slice: 0, prefix.size %}
     {%- if start == prefix and page.url != prefix %}
     <li class="breadcrumbs__item"><a href="{{ item.url }}" class="breadcrumbs__link">{{ item.title }}</a>{% include icons/chevron-right.svg %}</li>

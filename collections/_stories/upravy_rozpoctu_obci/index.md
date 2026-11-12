@@ -2,6 +2,8 @@
 title: Čerpání finančních prostředků z rozpočtů obcí s rozšířenou působností v roce 2019
 description: Předmětem této analýzy je rozpočtové hospodaření obcí s rozšířenou působností (bez statutárních měst a hlavního města Prahy) v roce 2019.
 format: markdown
+# The story lives in a folder with its images (./img/...), so it needs an explicit URL
+permalink: /navody-a-analyzy/upravy_rozpoctu_obci/
 type: Analýza
 
 tags:

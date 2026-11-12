@@ -49,8 +49,10 @@ collections:
     output: false
   stories:
     output: true
+    permalink: /navody-a-analyzy/:path/ # old /stories/... redirected in nginx.conf
   topics:
     output: true
+    permalink: /pruvodce-daty/:name/ # old /topics/... redirected in nginx.conf
   pages:
     output: true
 
