@@ -23,3 +23,19 @@ guide:
     icon: tree
   - topic: hazard
     icon: dice-5
+
+# "Informační systémy" section. Texts are from the design. The cards lead to the system's
+# detail on the portal (for now the existing topic pages; planned: articles in Průvodce daty).
+systems:
+  - title: ARES
+    description: Administrativní registr ekonomických subjektů
+    url: /topics/ares
+  - title: MONITOR
+    description: Rozpočty a hospodaření státu, krajů a obcí
+    url: /topics/monitor
+  - title: Registr dotací
+    description: Přehled poskytnutých dotací a návratných finančních výpomocí
+    url: /topics/dotace
+  - title: Faktury a smlouvy
+    description: Zveřejněné faktury, smlouvy a objednávky ministerstva
+    url: /topics/hospodareni-mf

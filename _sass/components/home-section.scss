@@ -9,6 +9,10 @@
   background: var(--color-bg-subtle);
 }
 
+.home-section--tint {
+  background: var(--color-bg-tint);
+}
+
 .home-section__inner {
   box-sizing: border-box;
   max-width: var(--container-max);

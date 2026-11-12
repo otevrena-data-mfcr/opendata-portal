@@ -1,0 +1,75 @@
+// Informační systémy cards (_includes/frontpage/systems.html) and their grid.
+// Uses only tokens from tokens.css.
+
+.system-grid {
+  display: grid;
+  // unquote: libsass would otherwise evaluate CSS min() itself and fail on mixed units
+  grid-template-columns: repeat(auto-fit, minmax(#{unquote("min(100%, 260px)")}, 1fr));
+  gap: 24px;
+}
+
+.system-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  color: var(--color-text);
+  text-decoration: none;
+  background: var(--color-card);
+  border-radius: var(--radius-card);
+  @include card-hover;
+
+  &:hover {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    border-radius: var(--radius-card);
+  }
+}
+
+.system-card__title {
+  @include type(title-large);
+  color: var(--color-heading-alt);
+}
+
+.system-card__desc {
+  flex: 1;
+  @include type(body-medium);
+  color: var(--color-text-muted);
+}
+
+// Call to action styled as a link, not a button: the whole card is the link, so a fake
+// button would promise a separate action. On card hover it underlines and the arrow moves.
+.system-card__action {
+  display: inline-flex;
+  align-self: flex-end; // bottom right corner of the card
+  align-items: center;
+  gap: 8px;
+  @include type(label-large);
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s;
+
+  .icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    @include arrow-nudge-transition;
+  }
+
+  .system-card:hover & {
+    text-decoration-color: currentColor;
+
+    .icon {
+      transform: translateX(4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

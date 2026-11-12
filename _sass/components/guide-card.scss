@@ -23,12 +23,11 @@ $mobile: "(max-width: 760px)";
   text-decoration: none;
   background: var(--color-card);
   border-radius: var(--radius-card);
-  transition: box-shadow 0.15s;
+  @include card-hover;
 
   &:hover {
     color: var(--color-text);
     text-decoration: none;
-    box-shadow: var(--shadow-card-hover);
   }
 
   &:focus-visible {
@@ -55,11 +54,6 @@ $mobile: "(max-width: 760px)";
       height: 32px;
     }
   }
-}
-
-// Dark mode: an outline instead of the shadow (tokens README)
-[data-theme="dark"] .guide-card:hover {
-  box-shadow: 0 0 0 2px var(--color-hover-line);
 }
 
 .guide-card__title {
@@ -94,11 +88,10 @@ $mobile: "(max-width: 760px)";
     width: 20px;
     height: 20px;
     color: var(--color-link);
+    @include arrow-nudge-transition;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .guide-card {
-    transition: none;
+  .guide-card:hover & .icon {
+    transform: translateX(4px);
   }
 }
