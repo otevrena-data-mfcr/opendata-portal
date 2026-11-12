@@ -1,0 +1,16 @@
+{%- comment -%}
+  Průvodce daty card (proposal/design/navrh/Main.dc.html). Parameters:
+  topic (a document from site.topics), icon (file name in _includes/icons, without .svg).
+  Styles: _sass/components/guide-card.scss. Will also be used on the Průvodce daty page.
+{%- endcomment -%}
+{%- assign topic = include.topic -%}
+{%- assign count = topic.datasets | size -%}
+<a href="{{ topic.url }}" class="guide-card">
+  {% if include.icon %}{% include icons/{{ include.icon }}.svg %}{% endif %}
+  <span class="guide-card__title">{{ topic.short_title | default: topic.title }}</span>
+  <span class="guide-card__desc">{{ topic.description }}</span>
+  <span class="guide-card__meta">
+    <span>{% if count > 0 %}{{ count }} {% include phrases/datasets-count.html count=count %}{% endif %}</span>
+    {% include icons/arrow-right.svg %}
+  </span>
+</a>

@@ -1,0 +1,104 @@
+// Průvodce daty cards (_includes/guide-card.html) and their grid.
+// Uses only tokens from tokens.css. Mobile: compact row with a smaller icon, no description.
+
+$mobile: "(max-width: 760px)";
+
+.guide-grid {
+  display: grid;
+  // unquote: libsass would otherwise evaluate CSS min() itself and fail on mixed units
+  grid-template-columns: repeat(auto-fill, minmax(#{unquote("min(100%, 320px)")}, 1fr));
+  gap: 24px;
+
+  @media #{$mobile} {
+    gap: 12px;
+  }
+}
+
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  color: var(--color-text);
+  text-decoration: none;
+  background: var(--color-card);
+  border-radius: var(--radius-card);
+  transition: box-shadow 0.15s;
+
+  &:hover {
+    color: var(--color-text);
+    text-decoration: none;
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  &:focus-visible {
+    border-radius: var(--radius-card);
+  }
+
+  > .icon {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    color: var(--color-link);
+  }
+
+  @media #{$mobile} {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 16px;
+    padding: 16px;
+
+    > .icon {
+      grid-row: 1 / 3;
+      width: 32px;
+      height: 32px;
+    }
+  }
+}
+
+// Dark mode: an outline instead of the shadow (tokens README)
+[data-theme="dark"] .guide-card:hover {
+  box-shadow: 0 0 0 2px var(--color-hover-line);
+}
+
+.guide-card__title {
+  @include type(title-large);
+  color: var(--color-heading-alt);
+
+  @media #{$mobile} {
+    font-size: var(--fs-18);
+  }
+}
+
+.guide-card__desc {
+  flex: 1;
+  @include type(body-medium);
+  color: var(--color-text-muted);
+
+  @media #{$mobile} {
+    display: none;
+  }
+}
+
+.guide-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  @include type(body-small);
+  color: var(--color-text-subtle);
+
+  .icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--color-link);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-card {
+    transition: none;
+  }
+}

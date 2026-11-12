@@ -1,0 +1,25 @@
+# Homepage content selection (proposal/design/navrh/Main.dc.html).
+
+# "Průvodce daty" section: topics shown as cards, in this order.
+# topic = file name in collections/_topics (without .md), icon = file in _includes/icons
+# (gov-icons 4.7; cz-outline is the custom outline of the Czech Republic).
+# Title, description and the dataset count come from the topic itself.
+guide:
+  - topic: hospodareni-statu
+    icon: cz-outline
+  - topic: hospodareni-mf
+    icon: bank
+  - topic: hospodareni-obci
+    icon: houses
+  - topic: dotace
+    icon: cash-coin
+  - topic: ares
+    icon: briefcase
+  - topic: budovy
+    icon: building
+  - topic: eet
+    icon: receipt
+  - topic: fond-privatizace
+    icon: tree
+  - topic: hazard
+    icon: dice-5

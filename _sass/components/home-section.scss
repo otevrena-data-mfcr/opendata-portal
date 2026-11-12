@@ -1,0 +1,70 @@
+// Homepage section with a heading, intro and a "more" link (Průvodce daty, Naposledy
+// aktualizované datové sady, Informační systémy). Uses only tokens from tokens.css.
+
+.home-section {
+  background: var(--color-bg);
+}
+
+.home-section--subtle {
+  background: var(--color-bg-subtle);
+}
+
+.home-section__inner {
+  box-sizing: border-box;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--section-pad-y) 24px;
+
+  @media (max-width: 760px) {
+    padding: var(--section-pad-y-mobile) 16px;
+  }
+}
+
+.home-section__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.home-section__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home-section__title {
+  margin: 0;
+  @include type(headline-medium);
+  color: var(--color-heading);
+}
+
+.home-section__intro {
+  margin: 0;
+  @include type(body-large);
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+.home-section__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px; // touch target
+  @include type(label-large);
+  color: var(--color-link);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-heading-alt);
+    text-decoration: underline;
+  }
+
+  .icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+}

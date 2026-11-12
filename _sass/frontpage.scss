@@ -28,21 +28,4 @@
   .news {
     border-left: 1px solid var(--color-border);
   }
-
-  .topics {
-    .topic {
-      @extend .bg-light;
-      display: block;
-      text-decoration: none;
-      color: inherit;
-      transition: background-color 200ms;
-
-      h3 {
-        border-bottom: 1px solid var(--color-bg);
-      }
-      p {
-        text-align: left;
-      }
-    }
-  }
 }

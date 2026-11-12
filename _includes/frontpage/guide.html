@@ -1,0 +1,23 @@
+{%- comment -%}
+  Homepage section "Průvodce daty": selected topics from _data/frontpage.yml (guide).
+{%- endcomment -%}
+<section class="home-section home-section--subtle" aria-labelledby="pruvodce-daty">
+  <div class="home-section__inner">
+    <div class="home-section__header">
+      <div class="home-section__heading">
+        <h2 class="home-section__title" id="pruvodce-daty">Průvodce daty</h2>
+        <p class="home-section__intro">Souvislosti a vysvětlení k datům podle oblastí, kterých se týkají</p>
+      </div>
+      <a href="/pruvodce-daty" class="home-section__more">Všechny články{% include icons/arrow-right.svg %}</a>
+    </div>
+
+    <div class="guide-grid">
+      {% for item in site.data.frontpage.guide -%}
+      {%- assign topic = site.topics | where: "slug", item.topic | first -%}
+      {%- if topic %}
+      {% include guide-card.html topic=topic icon=item.icon %}
+      {%- endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
