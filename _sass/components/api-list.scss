@@ -1,0 +1,108 @@
+// API list (api/index.html). Uses only tokens from tokens.css.
+// Rows have a fixed height of 124 px (HANDOFF.md); on mobile they grow with the text.
+
+$mobile: "(max-width: 760px)";
+
+.api-list {
+  background: var(--color-bg);
+}
+
+.api-list__inner {
+  box-sizing: border-box;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 32px 24px var(--section-pad-y);
+
+  @media #{$mobile} {
+    padding: 24px 16px var(--section-pad-y-mobile);
+  }
+}
+
+.api-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.api-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 124px;
+  padding: 20px 24px;
+  color: var(--color-text);
+  text-decoration: none;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  @include card-hover;
+
+  &:hover {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    border-radius: var(--radius-card);
+  }
+
+  > .icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--color-link);
+    @include arrow-nudge-transition;
+  }
+
+  &:hover > .icon {
+    transform: translateX(4px);
+  }
+
+  @media #{$mobile} {
+    gap: 16px;
+    height: auto;
+    min-height: 124px;
+    padding: 16px;
+  }
+}
+
+.api-row__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.api-row__title {
+  overflow: hidden;
+  @include type(title-large);
+  line-height: 27px;
+  color: var(--color-heading-alt);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  @media #{$mobile} {
+    font-size: var(--fs-18);
+    line-height: 24px;
+    white-space: normal;
+  }
+}
+
+.api-row__desc {
+  display: -webkit-box;
+  overflow: hidden;
+  @include type(body-medium);
+  line-height: 24px;
+  color: var(--color-text-muted);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  @media #{$mobile} {
+    -webkit-line-clamp: 3;
+  }
+}

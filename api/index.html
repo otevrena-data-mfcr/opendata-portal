@@ -1,14 +1,30 @@
 ---
+layout: main
 title: Aplikační rozhraní otevřených dat
 breadcrumb_title: API
-layout: page
 ---
+{%- comment -%}
+  API list (proposal/design/navrh/Api.dc.html): row cards with title, description and an arrow,
+  no icons or technology tags (HANDOFF.md). Items: collections/_api.
+  Styles: _sass/components/api-list.scss.
+{%- endcomment -%}
+{% include page-header.html %}
 
-{% assign apis_sorted = site.api | sort:"title" %}
-{% for api in apis_sorted %}
-<h2><a href="{{api.url}}">{{api.title}}</a></h2>
-
-<p>{{api.description}}</p>
-
-<a href="{{api.url}}">Více informací</a>
-{% endfor %}
+{%- assign apis = site.api | sort_natural: "title" %}
+<section class="api-list" aria-label="Seznam aplikačních rozhraní">
+  <div class="api-list__inner">
+    <ul class="api-list__items">
+      {% for api in apis -%}
+      <li>
+        <a href="{{ api.url }}" class="api-row">
+          <span class="api-row__main">
+            <span class="api-row__title" title="{{ api.title | escape }}">{{ api.title }}</span>
+            <span class="api-row__desc">{{ api.description }}</span>
+          </span>
+          {% include icons/chevron-right.svg %}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
