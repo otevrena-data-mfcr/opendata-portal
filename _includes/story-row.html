@@ -1,0 +1,29 @@
+{%- comment -%}
+  One row card in the Návody a analýzy list (proposal/design/navrh/Navody.dc.html).
+  Parameter: story (a document from site.stories). Styles: _sass/components/story-list.scss.
+  The type comes from the story's `type` (Návod / Analýza), the tool tags from `tags`.
+{%- endcomment -%}
+{%- assign story = include.story -%}
+{%- if story.type == "Analýza" -%}{%- assign type_key = "analyza" -%}{%- else -%}{%- assign type_key = "navod" -%}{%- endif -%}
+<a href="{{ story.url }}" class="story-row">
+  <span class="story-row__main">
+    <span class="story-row__meta">
+      <span class="story-type story-type--{{ type_key }}">
+        {%- if type_key == "analyza" %}{% include icons/bar-chart.svg %}{% else %}{% include icons/book.svg %}{% endif -%}
+        {{ story.type | default: "Návod" }}
+      </span>
+      <span class="story-row__byline">
+        <time datetime="{{ story.date | date: '%Y-%m-%d' }}">{{ story.date | date: "%-d. %-m. %Y" }}</time>
+        {%- if story.author %} · {{ story.author }}{% endif -%}
+      </span>
+    </span>
+    <span class="story-row__title" title="{{ story.title | escape }}">{{ story.title }}</span>
+    <span class="story-row__desc">{{ story.description }}</span>
+  </span>
+  <span class="story-row__side">
+    <span class="story-row__tags">
+      {%- for tag in story.tags %}<span class="format-tag format-tag--machine">{{ tag }}</span>{% endfor -%}
+    </span>
+    {% include icons/chevron-right.svg %}
+  </span>
+</a>

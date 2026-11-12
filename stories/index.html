@@ -4,18 +4,30 @@ layout: main
 title: Návody a analýzy
 perex: Ukázky, jak s daty Ministerstva financí pracovat, a analýzy postavené na otevřených datech.
 ---
-
+{%- comment -%}
+  Návody a analýzy list (proposal/design/navrh/Navody.dc.html): filter by type and row cards,
+  newest first. The filter works without reloading (assets/scripts/story-filter.js) and is
+  hidden without JavaScript, when all items are shown.
+{%- endcomment -%}
 {% include page-header.html %}
 
-<div class="container stories">
-  <!-- <nav class="nav nav-pills mt-5 mb-4">
-    <a class="nav-item nav-link active">Vše</a>
-    <a class="nav-item nav-link">Návody</a>
-    <a class="nav-item nav-link">Analýzy</a>
-  </nav> -->
+{%- assign stories = site.stories | sort: "date" | reverse -%}
+{%- assign analyses = stories | where: "type", "Analýza" -%}
+{%- assign guides_count = stories.size | minus: analyses.size %}
+<section class="story-list" aria-label="Seznam návodů a analýz" data-story-filter>
+  <div class="story-list__inner">
+    <div class="story-filter" role="group" aria-label="Typ" hidden data-story-filter-buttons>
+      <button type="button" class="story-filter__button" aria-pressed="true" data-type="">Vše ({{ stories.size }})</button>
+      <button type="button" class="story-filter__button" aria-pressed="false" data-type="navod">Návody ({{ guides_count }})</button>
+      <button type="button" class="story-filter__button" aria-pressed="false" data-type="analyza">Analýzy ({{ analyses.size }})</button>
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-story-filter-status></p>
 
-  {% assign stories = site.stories | sort:"date" | reverse %}
-
-  {% include story-list.html stories=stories %}
-
-</div>
+    <ul class="story-list__items">
+      {% for story in stories -%}
+      <li data-type="{% if story.type == 'Analýza' %}analyza{% else %}navod{% endif %}">{% include story-row.html story=story %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+<script src="/assets/scripts/story-filter.js" defer></script>
