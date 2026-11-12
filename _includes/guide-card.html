@@ -1,12 +1,13 @@
 {%- comment -%}
-  Průvodce daty card (proposal/design/navrh/Main.dc.html). Parameters:
-  topic (a document from site.topics), icon (file name in _includes/icons, without .svg).
-  Styles: _sass/components/guide-card.scss. Will also be used on the Průvodce daty page.
+  Průvodce daty card (proposal/design/navrh/Main.dc.html, Pruvodce.dc.html). Parameters:
+  topic (a document from site.topics), icon (optional; file name in _includes/icons without .svg,
+  default from _data/topic_icons.yml). Styles: _sass/components/guide-card.scss.
 {%- endcomment -%}
 {%- assign topic = include.topic -%}
 {%- assign count = topic.datasets | size -%}
+{%- assign icon = include.icon | default: site.data.topic_icons[topic.slug] -%}
 <a href="{{ topic.url }}" class="guide-card">
-  {% if include.icon %}{% include icons/{{ include.icon }}.svg %}{% endif %}
+  {% if icon %}{% include icons/{{ icon }}.svg %}{% endif %}
   <span class="guide-card__title">{{ topic.short_title | default: topic.title }}</span>
   <span class="guide-card__desc">{{ topic.description }}</span>
   <span class="guide-card__meta">

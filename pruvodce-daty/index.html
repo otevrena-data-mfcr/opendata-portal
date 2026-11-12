@@ -1,0 +1,24 @@
+---
+layout: main
+title: Průvodce daty
+perex: Souvislosti a vysvětlení k datům podle oblastí, kterých se týkají
+description: Souvislosti a vysvětlení k otevřeným datům Ministerstva financí podle oblastí, kterých se týkají.
+---
+{%- comment -%}
+  Průvodce daty: all topics as cards (proposal/design/navrh/Pruvodce.dc.html).
+  For now the cards lead to the existing topic pages (/topics/...); the topics become
+  articles with the article template later (HANDOFF.md, section 5).
+{%- endcomment -%}
+{% include page-header.html %}
+
+{%- comment -%} sort_natural: alphabetical, ignoring upper/lower case {%- endcomment -%}
+{%- assign topics = site.topics | sort_natural: "title" %}
+<section class="guide-page" aria-label="Články">
+  <div class="guide-page__inner">
+    <ul class="guide-grid">
+      {% for topic in topics -%}
+      <li>{% include guide-card.html topic=topic %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

@@ -5,6 +5,9 @@ $mobile: "(max-width: 760px)";
 
 .guide-grid {
   display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   // unquote: libsass would otherwise evaluate CSS min() itself and fail on mixed units
   grid-template-columns: repeat(auto-fill, minmax(#{unquote("min(100%, 320px)")}, 1fr));
   gap: 24px;
@@ -12,10 +15,15 @@ $mobile: "(max-width: 760px)";
   @media #{$mobile} {
     gap: 12px;
   }
+
+  > li {
+    display: flex; // cards in a row share the same height
+  }
 }
 
 .guide-card {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 16px;
   padding: 24px;
@@ -93,5 +101,21 @@ $mobile: "(max-width: 760px)";
 
   .guide-card:hover & .icon {
     transform: translateX(4px);
+  }
+}
+
+// --- Průvodce daty page (pruvodce-daty/index.html) ------------------------------------
+.guide-page {
+  background: var(--color-bg-subtle);
+}
+
+.guide-page__inner {
+  box-sizing: border-box;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 48px 24px var(--section-pad-y);
+
+  @media #{$mobile} {
+    padding: 32px 16px var(--section-pad-y-mobile);
   }
 }

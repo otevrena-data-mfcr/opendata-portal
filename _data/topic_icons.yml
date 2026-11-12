@@ -1,0 +1,25 @@
+# Icon of each Průvodce daty topic (key = file name in collections/_topics, without .md).
+# Value = file in _includes/icons, without .svg. Used on the homepage and the Průvodce daty page.
+# Icons from gov-icons 4.7; article icons marked "bootstrap" are from Bootstrap Icons, the basis
+# of gov-icons (proposal/design/shared/README.md); cz-outline is the custom outline of the Czech Republic.
+ares: briefcase
+budovy: building
+danove-subjekty: person-lines-fill # bootstrap
+dotace: cash-coin
+eet: receipt
+fond-privatizace: tree
+hazard: dice-5
+hospodareni-mf: bank
+hospodareni-obci: houses
+hospodareni-statu: cz-outline
+hospodareni-uzsvm: house-gear # bootstrap
+konsolidace: file-earmark-spreadsheet # bootstrap
+makroekonomika: graph-up-arrow # bootstrap
+mezinarodni-arbitraze: globe2 # bootstrap
+monitor: display # bootstrap
+nahrady-skod: bandaid # bootstrap
+paralelni-modul-vykonnosti: speedometer2 # bootstrap
+penzijni-pripojisteni: umbrella # bootstrap
+sazby-stravného: fork-knife # bootstrap
+statni-rozpocet: calculator # bootstrap
+stavebni-sporeni: house-heart # bootstrap

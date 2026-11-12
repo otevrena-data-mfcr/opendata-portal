@@ -11,13 +11,13 @@
       <a href="/pruvodce-daty" class="home-section__more">Všechny články{% include icons/arrow-right.svg %}</a>
     </div>
 
-    <div class="guide-grid">
-      {% for item in site.data.frontpage.guide -%}
-      {%- assign topic = site.topics | where: "slug", item.topic | first -%}
+    <ul class="guide-grid">
+      {% for slug in site.data.frontpage.guide -%}
+      {%- assign topic = site.topics | where: "slug", slug | first -%}
       {%- if topic %}
-      {% include guide-card.html topic=topic icon=item.icon %}
+      <li>{% include guide-card.html topic=topic %}</li>
       {%- endif %}
       {% endfor %}
-    </div>
+    </ul>
   </div>
 </section>
