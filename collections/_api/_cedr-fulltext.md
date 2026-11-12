@@ -1,5 +1,5 @@
 ---
-title: Centrální registr dotací (CEDR III) - Fulltext Search REST API
+title: Centrální registr dotací (CEDR III) – Fulltext Search REST API
 description: Vyhledávání v datech o dotacích ze systému CEDR III pomocí webového formuláře i REST API.
 ---
 

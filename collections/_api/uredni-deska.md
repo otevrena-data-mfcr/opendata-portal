@@ -1,5 +1,5 @@
 ---
-title: Úřední deska - JSON služby
+title: Úřední deska – JSON služby
 description: Data o informacích zveřejněných na úřední desce Ministerstva financí ve formátu JSON.
 ---
 

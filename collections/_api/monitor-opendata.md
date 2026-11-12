@@ -1,5 +1,5 @@
 ---
-title: MONITOR Státní pokladny - Open Data
+title: MONITOR Státní pokladny – Open Data
 description: Metadata o datových sadách (tzv. katalogizační záznamy) publikované prostřednictvím JSON-LD souborů.
 ---
 

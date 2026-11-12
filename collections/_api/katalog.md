@@ -1,5 +1,5 @@
 ---
-title: Katalog datových sad - SPARQL endpoint
+title: Katalog datových sad – SPARQL endpoint
 description: Metadata o datových sadách (tzv. katalogizační záznamy) publikované prostřednictvím SPARQL endpointu.
 ---
 
