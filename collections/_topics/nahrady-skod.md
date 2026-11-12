@@ -1,7 +1,7 @@
 ---
 title: Náhrady škod
 
-description: Náhrady škod způsobených při výkonu veřejné moci.
+description: Náhrady škod způsobených při výkonu veřejné moci
 
 organizations:
   - mf

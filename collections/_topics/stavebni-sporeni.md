@@ -1,6 +1,6 @@
 ---
 title: Stavební spoření
-description: Vývoj stavebního spoření v České republice.
+description: Vývoj stavebního spoření v České republice
 
 organizations:
   - mf
