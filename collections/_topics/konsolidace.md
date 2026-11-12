@@ -1,5 +1,6 @@
 ---
 title: Účetní výkazy za Českou republiku
+description: Majetek, závazky, náklady a výnosy státu
 
 datasets:
   - https://data.mf.gov.cz/lod/katalog/ucetni-vykazy-za-ceskou-republiku

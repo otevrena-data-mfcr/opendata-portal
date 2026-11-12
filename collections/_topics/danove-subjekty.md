@@ -1,5 +1,6 @@
 ---
 title: Počet evidovaných a aktivních daňových subjektů
+description: Počty daňových subjektů podle druhů daní
 
 datasets:
  - https://data.mf.gov.cz/lod/katalog/pocet-aktivnich-evidovanych-danovych-subjektu
