@@ -39,3 +39,8 @@ systems:
   - title: Faktury a smlouvy
     description: Zveřejněné faktury, smlouvy a objednávky ministerstva
     url: /topics/hospodareni-mf
+
+# "Naposledy aktualizované datové sady" section: number of rows and the period for the count.
+updates:
+  limit: 6
+  days: 30

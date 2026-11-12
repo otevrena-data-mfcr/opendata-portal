@@ -1,0 +1,46 @@
+{%- comment -%}
+  Homepage section "Naposledy aktualizované datové sady" (proposal/design/navrh/Main.dc.html).
+  Rendered by assets/scripts/recent-updates.js, styles: _sass/components/recent-updates.scss.
+
+  Data (interim, see the comment in recent-updates.js):
+  - which datasets changed and when: /stats/distributions.json (HTTP Last-Modified of the files;
+    locally create stats/distributions.json, it is git-ignored)
+  - titles, topics and formats: SPARQL
+{%- endcomment -%}
+{%- assign settings = site.data.frontpage.updates -%}
+<section class="home-section" aria-labelledby="aktualizace"
+         data-recent-updates
+         data-limit="{{ settings.limit | default: 6 }}"
+         data-days="{{ settings.days | default: 30 }}"
+         data-sparql="{{ site.sparql_url }}"
+         data-catalog="{{ site.catalog_url }}">
+  <div class="home-section__inner recent-updates">
+    <div class="recent-updates__aside">
+      <div class="home-section__heading">
+        <h2 class="home-section__title" id="aktualizace">Naposledy aktualizované datové sady</h2>
+        <p class="home-section__intro">Co se v katalogu změnilo v poslední době</p>
+      </div>
+
+      <div class="recent-updates__stat">
+        <span class="recent-updates__stat-value" data-updates-count>–</span>
+        <span class="recent-updates__stat-label" data-updates-count-label>datových sad aktualizováno za posledních {{ settings.days | default: 30 }} dní</span>
+      </div>
+
+      <a href="{{ site.catalog_url }}" class="home-section__more">Všechny datové sady{% include icons/arrow-right.svg %}</a>
+    </div>
+
+    <div class="recent-updates__list-wrap">
+      <ul class="recent-updates__list" data-updates-list aria-live="polite" aria-busy="true">
+        <li class="recent-updates__status">Načítání…</li>
+      </ul>
+    </div>
+  </div>
+
+  {%- comment -%} Short topic names for the rows (topic IRI slug -> short_title) {%- endcomment %}
+  <script type="application/json" data-topic-names>
+    { {% for topic in site.topics %}{{ topic.slug | jsonify }}: {{ topic.short_title | default: topic.title | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %} }
+  </script>
+  {%- comment -%} Chevron icon cloned into each row by the script {%- endcomment %}
+  <template data-updates-chevron>{% include icons/chevron-right.svg %}</template>
+</section>
+<script src="/assets/scripts/recent-updates.js" defer></script>
