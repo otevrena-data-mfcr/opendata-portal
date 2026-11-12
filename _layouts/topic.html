@@ -1,83 +1,113 @@
 ---
 layout: main
 ---
-
+{%- comment -%}
+  Article template for Průvodce daty topics (proposal/design/navrh/Clanek.dc.html).
+  Text on the left (max. 800 px), on the right only the blocks the topic has:
+  Datové sady (front matter `datasets`), Související témata (`topics`),
+  Návody a analýzy (`stories`) and Další zdroje (`links`).
+  Breadcrumbs (Úvod > Průvodce daty > title) are set for all topics in _config.yml.
+  Styles: _sass/components/article.scss, dataset details: assets/scripts/article-datasets.js.
+{%- endcomment -%}
 {% include page-header.html %}
-<div class="container">
-  <div class="row h-100">
 
-    <div class="d-none col-xl-3">
-      <div class="pt-5 px-3 px-lg-5 h-100 sidebar text-right">
-        <nav class="autotoc d-inline-block text-left" data-target=".content" data-top-offset="100" data-levels="h1,h2"></nav>
-      </div>
-    </div>
+{%- assign datasets_count = page.datasets | size -%}
+{%- assign topics_count = page.topics | size -%}
+{%- assign stories_count = page.stories | size -%}
+{%- assign links_count = page.links | size -%}
+{%- assign aside_count = datasets_count | plus: topics_count | plus: stories_count | plus: links_count %}
+<section class="article" aria-label="Obsah článku">
+  <div class="article__inner{% if aside_count == 0 %} article__inner--no-aside{% endif %}">
+    <article class="prose">
+      {{ content | inject_anchors }}
+    </article>
 
-    <div class="col-md-8 col-xl-8">
-      <div class="pt-5 mb-5 md-content content">
-
-        {% if page.toc %}
-        <div class="toc">
-          <h2>Obsah</h2>
-          {{ content | toc_only }}
-        </div>
-        {% endif %}
-
-        {{ content | inject_anchors }}
-      </div>
-    </div>
-
-    <div class="col-md-4 col-xl-4">
-      <div class="pt-5 mb-5">
-
-        {% assign topics_count = page.topics | size %}
-        {% if topics_count > 0 %}
-        <div class="mb-5">
-          <h2>Související témata</h2>
-          {% for topic_slug in page.topics %}
-          {% assign topics = site.topics | where_exp:"item","item.slug == topic_slug" %}
-          {% for topic in topics %}
-          {% include topic-card.html topic=topic %}
+    {% if aside_count > 0 -%}
+    <aside class="article__aside" aria-label="Související obsah">
+      {% if datasets_count > 0 -%}
+      <section aria-labelledby="article-datasets">
+        <h2 class="article__aside-title" id="article-datasets">Datové sady</h2>
+        <ul class="article__aside-list" data-article-datasets data-sparql="{{ site.sparql_url }}">
+          {% for iri in page.datasets -%}
+          <li class="dataset-box" data-iri="{{ iri }}">
+            <a href="{{ site.catalog_url }}/#/iri/{{ iri | url_encode }}" class="dataset-box__title">
+              <span data-dataset-title>Datová sada v katalogu</span>
+              {% include icons/chevron-right.svg %}
+            </a>
+            <span class="dataset-box__desc" data-dataset-desc></span>
+            <span class="dataset-box__formats" aria-label="Dostupné formáty" data-dataset-formats></span>
+          </li>
           {% endfor %}
+        </ul>
+      </section>
+      {%- endif %}
+
+      {% if topics_count > 0 -%}
+      <section aria-labelledby="article-topics">
+        <h2 class="article__aside-title" id="article-topics">Související témata</h2>
+        <ul class="article__aside-list">
+          {% for slug in page.topics -%}
+          {%- assign topic = site.topics | where: "slug", slug | first -%}
+          {%- if topic -%}
+          {%- assign icon = site.data.topic_icons[topic.slug] %}
+          <li>
+            <a href="{{ topic.url }}" class="side-card">
+              {% if icon %}{% include icons/{{ icon }}.svg %}{% endif %}
+              <span class="side-card__text">
+                <span class="side-card__title">{{ topic.short_title | default: topic.title }}</span>
+                {%- if topic.description %}<span class="side-card__desc">{{ topic.description }}</span>{% endif %}
+              </span>
+              {% include icons/chevron-right.svg %}
+            </a>
+          </li>
+          {%- endif %}
           {% endfor %}
-        </div>
-        {% endif %}
+        </ul>
+      </section>
+      {%- endif %}
 
-        {% assign stories_count = page.stories | size %}
-        {% if stories_count > 0 %}
-        <div class="mb-5">
-          <h2>Návody</h2>
-          {% for story_slug in page.stories %}
-          {% assign stories = site.stories | where_exp:"item","item.slug == story_slug" %}
-          {% for story in stories %}
-          {% include story-card.html story=story %}
+      {% if stories_count > 0 -%}
+      <section aria-labelledby="article-stories">
+        <h2 class="article__aside-title" id="article-stories">Návody a analýzy</h2>
+        <ul class="article__aside-list">
+          {% for slug in page.stories -%}
+          {%- assign story = site.stories | where: "slug", slug | first -%}
+          {%- if story %}
+          <li>
+            <a href="{{ story.url }}" class="side-card">
+              <span class="side-card__text">
+                <span class="side-card__title">{{ story.title }}</span>
+                {%- if story.description %}<span class="side-card__desc side-card__desc--clamp">{{ story.description }}</span>{% endif %}
+              </span>
+              {% include icons/chevron-right.svg %}
+            </a>
+          </li>
+          {%- endif %}
           {% endfor %}
+        </ul>
+      </section>
+      {%- endif %}
+
+      {% if links_count > 0 -%}
+      <section aria-labelledby="article-links">
+        <h2 class="article__aside-title" id="article-links">Další zdroje</h2>
+        <ul class="article__aside-list">
+          {% for link in page.links -%}
+          <li>
+            <a href="{{ link.url }}" class="side-card">
+              <span class="side-card__text">
+                <span class="side-card__title">{{ link.title }}<span class="visually-hidden"> (jiný web)</span></span>
+                {%- if link.description %}<span class="side-card__desc">{{ link.description }}</span>{% endif %}
+              </span>
+              {% include icons/box-arrow-up-right.svg %}
+            </a>
+          </li>
           {% endfor %}
-        </div>
-        {% endif %}
-
-
-        {% assign datasets_count = page.datasets | size %}
-
-        {% if datasets_count > 0 %}
-        <div class="mb-5">
-          <h2>Datové sady</h2>
-          {% for iri in page.datasets %}
-          {% include dataset-card.html iri=iri %}
-          {% endfor %}
-        </div>
-        {% endif %}
-
-        {% assign links_count = page.links | size %}
-        {% if links_count > 0 %}
-        <div class="mb-5">
-          <h2>Další zdroje</h2>
-          {% for link in page.links %}
-          {% include link-card.html link=link %}
-          {% endfor %}
-        </div>  
-        {% endif %}
-
-      </div>
-    </div>
+        </ul>
+      </section>
+      {%- endif %}
+    </aside>
+    {%- endif %}
   </div>
-</div>
+</section>
+<script src="/assets/scripts/article-datasets.js" defer></script>

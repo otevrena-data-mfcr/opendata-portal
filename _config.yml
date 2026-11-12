@@ -78,6 +78,10 @@ defaults:
       type: "topics"
     values:
       layout: topic
+      # Topics are Průvodce daty articles: Úvod > Průvodce daty > title
+      breadcrumbs:
+        - title: Průvodce daty
+          url: /pruvodce-daty/
 
   - scope:
       path: ""
