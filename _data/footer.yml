@@ -29,7 +29,7 @@
     - title: Prohlášení o přístupnosti
       url: /prohlaseni-o-pristupnosti/
     - title: Podmínky užití dat
-      url: /podminky-uziti-dat # planned page
+      url: /podminky-uziti-dat/
     - title: Aktuální stav služeb
       url: settings.status_url # external status page (_data/settings.yml); final target still to be decided
     - title: Mapa stránek
