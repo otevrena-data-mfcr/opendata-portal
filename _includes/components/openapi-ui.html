@@ -1,9 +1,15 @@
 <style scoped>
   @import "https://unpkg.com/swagger-ui-dist@3/swagger-ui.css";
 
+  /* Swagger UI has no dark mode: the box stays light in dark mode too. color-scheme: light
+     with color: initial gives the default dark text, the always-white token the background. */
   #swagger-ui {
-    border: 1px solid #ccc;
     padding: 30px 0;
+    color-scheme: light;
+    color: initial;
+    background: var(--fg-ffffff);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-box);
   }
 
   .information-container,

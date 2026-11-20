@@ -23,7 +23,8 @@ Aplikační rozhraní bude verzováno. Nové datové sady a nová pole budou vž
 
 # Dokumentace 
 
-Dokumentace je poskytována formou OpenAPI schématu na adrese `{{site.api_url}}`.
+Dokumentace je poskytována formou OpenAPI schématu na adrese [{{site.api_url}}]({{site.api_url}}).
+Celou dokumentaci si můžete prohlédnout také ve [Swagger Editoru](https://editor.swagger.io/?url={{site.api_url}}), který schéma načte a zobrazí přes celou obrazovku.
 
 # Vyzkoušejte si
 
