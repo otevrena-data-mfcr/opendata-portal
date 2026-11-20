@@ -36,8 +36,8 @@ Rostoucí trend čerpání finančních prostředků lze pozorovat u paragrafů 
 Pro tento článek byly vybrány paragrafy Mateřské školy a Péče o vzhled obcí a veřejnou zeleň, jelikož jsou z hlediska obecního hospodaření s rozpočtem zajímavé a rostoucí trend je zde velmi patrný. Grafické zpracování zbývajících paragrafů s roustoucím trendem čerpání si lze prohlédnout v příloze. U obou paragrafů si můžeme všimnout, že směrodatná odchylky je začátkem roku menší, což naznačuje, že většina obcí v prvních měsících neutrácí příliš mnoho prostředku za péči o vzhled obce a zeleň, ani neposílá prostředky do mateřských škol. V průběhu roku se ovšem směrodatná odchylka rozšiřuje, z čehož plyne, že čerpání rozpočtu na tyto paragrafy se stává dynamičtější a samotná výše čerpání je různorodá. Odchylky stále zůstávají relativně malé (do 15 procentních bodů od průměru), tudíž se dá mluvit o rostoucím trendu v čerpání finančních prostředků těchto paragrafů na úrovní obcí s rozšířenou působností.
 
 <div class="row">
-<div class="col"><img src="./img/graf-pece-o-vzhled.png"></div>
-<div class="col"><img src="./img/graf-materske-skoly.png"></div>
+<div class="col"><img src="./img/graf-pece-o-vzhled.png" alt="Graf Péče o vzhled obcí a veřejnou zeleň: průměrné čerpání prostředků v roce 2019 roste po kvartálech přibližně z 8 % v 1. kvartálu na 23 %, 30 % a 39 % ve 4. kvartálu; světlé pásmo vyznačuje směrodatnou odchylku."></div>
+<div class="col"><img src="./img/graf-materske-skoly.png" alt="Graf Mateřské školy: průměrné čerpání prostředků v roce 2019 roste po kvartálech přibližně z 18 % v 1. kvartálu na 20 %, 30 % a 31 % ve 4. kvartálu; světlé pásmo vyznačuje směrodatnou odchylku."></div>
 </div>
 
 [^1]: Pro účely analýzy byla směrodatná odchylka definována jako menší než 15 procentních bodů.

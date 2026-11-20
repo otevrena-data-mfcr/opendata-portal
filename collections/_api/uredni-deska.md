@@ -12,4 +12,4 @@ Dokumentace OFN je na adrese [https://ofn.gov.cz/úřední-desky/](https://ofn.g
 
 # Náhled
 
-{% include components/iframe.html url=site.uredni_deska_url %}
+{% include components/iframe.html url=site.uredni_deska_url title="Úřední deska Ministerstva financí – data ve formátu JSON" %}
