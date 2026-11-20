@@ -5,6 +5,15 @@
   "use strict";
 
   var outputs = document.querySelectorAll(".jupyter .output_subarea");
+
+  // pandas leaves the header of the index column empty; give it a name for screen readers
+  var emptyHeaders = document.querySelectorAll(".jupyter thead th:empty");
+  for (var h = 0; h < emptyHeaders.length; h++) {
+    var hidden = document.createElement("span");
+    hidden.className = "visually-hidden";
+    hidden.textContent = "Řádek";
+    emptyHeaders[h].appendChild(hidden);
+  }
   var dialogSupported = typeof HTMLDialogElement === "function";
   if (!outputs.length || !dialogSupported) return;
 

@@ -1,8 +1,13 @@
 <style scoped>
   @import "https://unpkg.com/@triply/yasgui/build/yasgui.min.css";
 
+  /* YASGUI has no dark mode: like Swagger UI, the box stays light in dark mode too, so its own
+     colors keep their contrast (its tab labels were #555 on the dark page background) */
   #yasgui {
     margin: 30px 0;
+    color-scheme: light;
+    color: initial;
+    background: var(--fg-ffffff);
   }
 </style>
 

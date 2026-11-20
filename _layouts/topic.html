@@ -23,7 +23,8 @@ layout: main
     </article>
 
     {% if aside_count > 0 -%}
-    <aside class="article__aside" aria-label="Související obsah">
+    {%- comment -%} A div, not <aside>: the column sits inside <main>, and each block has its own heading {%- endcomment %}
+    <div class="article__aside">
       {% if datasets_count > 0 -%}
       <section aria-labelledby="article-datasets">
         <h2 class="article__aside-title" id="article-datasets">Datové sady</h2>
@@ -106,7 +107,7 @@ layout: main
         </ul>
       </section>
       {%- endif %}
-    </aside>
+    </div>
     {%- endif %}
   </div>
 </section>

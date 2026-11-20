@@ -57,7 +57,7 @@ layout: main
     {%- endcomment %}
     <article class="prose story">
       <p class="callout" role="note"><strong>Upozornění:</strong> Tento dokument slouží jako příklad práce s otevřenými daty a nepředstavuje oficiální stanovisko Ministerstva financí.</p>
-      {{ content }}
+      {{ content | replace: ' role="doc-noteref"', "" | replace: ' role="doc-endnote"', "" }}
     </article>
   </div>
 </section>

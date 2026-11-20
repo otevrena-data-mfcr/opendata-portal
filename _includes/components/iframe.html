@@ -2,7 +2,14 @@
   #iframe {
     width: 100%;
     height: {{ include.height | default:"80vh" }};
-    border: 1px solid #ccc;
+    box-sizing: border-box;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-box);
+  }
+
+  #iframe:focus {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
   }
 </style>
-<iframe src="{{include.url}}" id="iframe" seamless></iframe>
+<iframe src="{{include.url}}" id="iframe" title="{{ include.title | default: 'Vložený obsah' }}"></iframe>

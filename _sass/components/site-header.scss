@@ -163,11 +163,13 @@ $mobile: "(max-width: 760px)";
   }
 
   // Focus changes only the border color, no extra ring (HANDOFF.md)
+  // Focus changes only the border (HANDOFF.md), made 2 px with an inset shadow so the change
+  // is clearly visible (WCAG 2.4.7) – the 1 px grey-to-blue change alone was hard to notice
   &:focus,
   &:focus-visible {
     border-color: var(--color-link);
     outline: none;
-    box-shadow: none;
+    box-shadow: inset 0 0 0 1px var(--color-link);
   }
 
   // Native clear button, recolored with the x-lg icon

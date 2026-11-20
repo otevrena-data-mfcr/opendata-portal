@@ -65,8 +65,16 @@
 }
 
 .site-footer__link {
+  position: relative;
   color: var(--color-on-footer-muted);
   text-decoration: underline;
+
+  // Larger target (WCAG 2.5.8: 24 px) without changing the spacing: the rows are 27 px apart
+  &::after {
+    position: absolute;
+    inset: -4px -4px;
+    content: "";
+  }
 
   &:hover {
     color: var(--color-on-footer);

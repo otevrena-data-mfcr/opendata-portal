@@ -33,6 +33,16 @@
   --color-on-footer-muted: #cee3f4; /* odkazy a méně důležitý text v patičce */
   --color-footer-divider: #102657; /* linka nad copyrightem v patičce (--bd-102657) */
 
+  /* Zvýraznění syntaxe kódu (návody, API); kontrast min. 4,5 : 1 na --color-bg-subtle i --color-bg */
+  --code-keyword: #8250df;
+  --code-string: #0a3069;
+  --code-number: #0550ae;
+  --code-comment: #57606a;
+  --code-name: #953800;
+  --code-builtin: #116329;
+  --code-operator: #262626;
+  --code-error: #8f1d29;
+
   /* Štítky formátů dat (skupiny: tabulky / strojově čitelné / dokumenty a ostatní) */
   --fmt-table-bg: #e2f6e3; --fmt-table-fg: #2a6b2d;   /* CSV, XLSX, XLS */
   --fmt-machine-bg: #f2f6fc; --fmt-machine-fg: #0e3578; /* JSON, XML, RDF, JSON-LD */
@@ -111,6 +121,14 @@
   --color-on-footer: #ffffff;
   --color-on-footer-muted: #cee3f4;
   --color-footer-divider: #0e3578;
+  --code-keyword: #d2a8ff;
+  --code-string: #a5d6ff;
+  --code-number: #79c0ff;
+  --code-comment: #9da5af;
+  --code-name: #ffa657;
+  --code-builtin: #7ee787;
+  --code-operator: #e7e7e7;
+  --code-error: #f6a5ae;
   --fmt-table-bg: #0d260f; --fmt-table-fg: #9bda9e;
   --fmt-machine-bg: #0c1838; --fmt-machine-fg: #cee3f4;
   --fmt-doc-bg: #1b2440; --fmt-doc-fg: #d1d1d1;
