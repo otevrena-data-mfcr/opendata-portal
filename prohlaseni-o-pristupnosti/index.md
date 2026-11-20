@@ -32,7 +32,6 @@ Níže uvedený obsah není přístupný z důvodu nesouladu se zákonem o pří
 
 - Interaktivní dokumentace REST API (nástroj Swagger UI) na stránce [REST API datových sad](/api/api-v1.html) obsahuje vnořené ovládací prvky, které čtečky obrazovky nemusí správně ohlásit (kritérium 4.1.2 Název, role, hodnota).
 - Konzole pro dotazy SPARQL (nástroj YASGUI) na stránce [Katalog datových sad – SPARQL endpoint](/api/katalog.html) má pole bez popisku a záložky bez správné struktury pro asistivní technologie (kritéria 1.3.1 Informace a vztahy, 4.1.2 Název, role, hodnota), barevně zvýrazněný text v editoru dotazů s nedostatečným kontrastem (kritérium 1.4.3 Kontrast) a oblast s výsledky, kterou nelze posouvat klávesnicí (kritérium 2.1.1 Klávesnice).
-- Záložky s výsledky na stránce Vyhledávání nemají správnou strukturu pro asistivní technologie (kritéria 1.3.1 Informace a vztahy, 4.1.2 Název, role, hodnota). Nedostatek odstraní připravovaná nová podoba vyhledávání.
 
 Swagger UI a YASGUI jsou nástroje třetích stran vložené do portálu; jejich vnitřní kód ministerstvo neupravuje.
 

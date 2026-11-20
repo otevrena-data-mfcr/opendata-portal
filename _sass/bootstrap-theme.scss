@@ -27,6 +27,13 @@ a {
   outline-offset: 2px;
 }
 
+// Bootstrap's reboot gives buttons a focus ring on mouse click (button:focus with
+// -webkit-focus-ring-color); show the focus ring only for keyboard focus (:focus-visible)
+button:focus:not(:focus-visible),
+[role="tab"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
 hr {
   border-top-color: var(--color-border);
 }
