@@ -33,4 +33,4 @@
     - title: Aktuální stav služeb
       url: settings.status_url # external status page (_data/settings.yml); final target still to be decided
     - title: Mapa stránek
-      url: /mapa-stranek # planned page
+      url: /mapa-stranek/

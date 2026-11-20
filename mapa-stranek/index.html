@@ -1,0 +1,63 @@
+---
+layout: page
+title: Mapa stránek
+description: Přehled všech stránek Portálu otevřených dat Ministerstva financí.
+---
+{%- comment -%}
+  Site map (proposal/design/navrh/Stranka.dc.html, variant "Mapa stránek"), generated from the
+  site content, so new topics, stories and APIs appear automatically. Pages that don't exist yet
+  (e.g. Podmínky užití dat) are listed only once they do.
+{%- endcomment -%}
+{%- assign topics = site.topics | sort_natural: "title" -%}
+{%- assign stories = site.stories | sort: "date" | reverse -%}
+{%- assign apis = site.api | sort_natural: "title" -%}
+{%- comment -%} site.html_pages: the "pages" collection (collections/_pages) shadows site.pages {%- endcomment -%}
+{%- assign terms_page = site.html_pages | where: "url", "/podminky-uziti-dat/" | first -%}
+{%- assign accessibility_page = site.html_pages | where: "url", "/prohlaseni-o-pristupnosti/" | first -%}
+{%- if accessibility_page == nil -%}
+  {%- assign accessibility_page = site.documents | where: "url", "/pages/accessibility.html" | first -%}
+{%- endif %}
+
+<h2 id="data">Data</h2>
+<ul>
+  <li><a href="/">Úvod</a></li>
+  <li><a href="{{ site.catalog_url }}">Katalog datových sad</a></li>
+  <li><a href="/search/">Vyhledávání</a></li>
+</ul>
+
+<h2 id="pruvodce-daty">Průvodce daty</h2>
+<ul>
+  <li><a href="/pruvodce-daty/">Všechny články</a></li>
+  {%- for topic in topics %}
+  <li><a href="{{ topic.url }}">{{ topic.short_title | default: topic.title }}</a></li>
+  {%- endfor %}
+</ul>
+
+<h2 id="navody-a-analyzy">Návody a analýzy</h2>
+<ul>
+  <li><a href="/navody-a-analyzy/">Všechny návody a analýzy</a></li>
+  {%- for story in stories %}
+  <li><a href="{{ story.url }}">{{ story.title }}</a></li>
+  {%- endfor %}
+</ul>
+
+<h2 id="api">API</h2>
+<ul>
+  <li><a href="/api/">Přehled aplikačních rozhraní</a></li>
+  {%- for api in apis %}
+  <li><a href="{{ api.url }}">{{ api.title }}</a></li>
+  {%- endfor %}
+</ul>
+
+<h2 id="o-portalu">O portálu</h2>
+<ul>
+  <li><a href="/o-portalu/">O portálu</a></li>
+  {%- if terms_page %}
+  <li><a href="{{ terms_page.url }}">Podmínky užití dat</a></li>
+  {%- endif %}
+  <li><a href="{{ site.data.settings.status_url }}">Aktuální stav služeb</a></li>
+  {%- if accessibility_page %}
+  <li><a href="{{ accessibility_page.url }}">Prohlášení o přístupnosti</a></li>
+  {%- endif %}
+  <li><a href="/mapa-stranek/" aria-current="page">Mapa stránek</a></li>
+</ul>
