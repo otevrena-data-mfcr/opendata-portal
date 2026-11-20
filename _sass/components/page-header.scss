@@ -72,3 +72,37 @@
     color: var(--color-heading-alt);
   }
 }
+
+// Optional rows above and below the title (story: type, date, author, source; tool tags)
+.page-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  @include type(body-small);
+  color: var(--color-text-muted);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--color-link);
+    text-decoration: underline;
+
+    .icon {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}
+
+.page-header__after {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  // Tool tags sit on the light blue band: give them the page background
+  .format-tag {
+    background: var(--color-bg);
+  }
+}

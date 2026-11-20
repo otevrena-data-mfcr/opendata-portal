@@ -1,43 +1,362 @@
+// Jupyter notebook exports in stories (<div class="jupyter"> in collections/_stories/*.html).
+// notebook.css is the original Jupyter stylesheet (internal layout of outputs); the rules
+// below give the cells the look from the proposal (navrh/Clanek.dc.html, variant "Návod"):
+// a label column ("In [n]:", "Out[n]:"), code in a grey box, wide tables scrolling sideways.
+
+$mobile: "(max-width: 760px)";
+$mono: ui-monospace, Menlo, Consolas, monospace;
+// From this width there is room left of the 800 px column for the "In [n]:" labels, so they
+// hang in the margin and code / outputs line up with the text (container 1232 px + 2 x 64 px).
+$hanging-labels: "(min-width: 1360px)";
+
 .jupyter {
   @import "notebook";
+}
 
-  @extend .mb-5;
-
-  pre {
-    font-size: 10pt;
-  }
-
+.prose .jupyter {
+  // notebook.css hard-codes black text and white backgrounds: use the token colors, so the
+  // notebooks also work in dark mode
+  .rendered_html,
+  div.text_cell_render,
+  div.output_text,
+  div.output_area pre,
+  .rendered_html code,
+  .rendered_html pre,
   code {
-    font-size: 0.9em;
+    color: var(--color-text);
   }
 
-  @include media-breakpoint-up(sm) {
-    .cell {
-      padding-left: 0;
-      padding-right: 0;
+  .rendered_html pre,
+  .rendered_html pre code {
+    background: var(--color-bg-subtle);
+  }
+
+  .rendered_html hr {
+    color: var(--color-border);
+    background-color: var(--color-border);
+  }
+
+  // Jupyter adds a "¶" link to every heading. Hidden: the other pages don't have it and screen
+  // readers announce it as "pilcrow, link". Links to sections still work through the heading ids.
+  .anchor-link {
+    display: none;
+  }
+
+  // Text cells: plain article text, no label column
+  div.text_cell {
+    display: block;
+    margin: 0;
+
+    > .prompt {
+      display: none;
     }
-    .prompt {
-      position: absolute;
-      top: 0;
-      right: 100%;
-      height: 100%;
+  }
+
+  div.cell,
+  div.inner_cell,
+  div.text_cell_render {
+    padding: 0;
+  }
+
+  .text_cell_render {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  // Code cells: label column + content
+  div.code_cell {
+    display: block;
+    margin: 12px 0 20px;
+  }
+
+  div.input,
+  div.output_area {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 12px;
+    margin: 0 0 8px;
+
+    @media #{$mobile} {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
     }
-    div.output_subarea {
-      max-width: 100%;
-    }
-    .input,
-    .output {
+
+    // Wide screens: labels hang in the left margin, the block takes the full column width
+    @media #{$hanging-labels} {
       position: relative;
+      grid-template-columns: minmax(0, 1fr);
+
+      > div.prompt {
+        position: absolute;
+        top: 0;
+        right: calc(100% + 12px);
+        width: 76px;
+      }
     }
-    .input_prompt {
-      color: var(--color-link);
+  }
+
+  div.output_wrapper,
+  div.output {
+    display: block;
+    margin: 0;
+  }
+
+  div.prompt {
+    min-width: 0;
+    padding: 12px 0 0;
+    font-family: $mono;
+    font-size: var(--fs-14);
+    line-height: 22px;
+    color: var(--color-link);
+    text-align: right;
+    white-space: nowrap;
+
+    &:empty {
+      padding: 0;
     }
-    .output_prompt {
-      color: var(--status-error-fg);
+
+    @media #{$mobile} {
+      padding-top: 0;
+      text-align: left;
     }
-    .text_cell_render {
-      padding-left: 0;
-      padding-right: 0;
-    }
+  }
+
+  div.output_prompt {
+    color: var(--status-error-fg);
+  }
+
+  div.input_area {
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-box);
+  }
+
+  div.input_area pre,
+  .highlight pre {
+    margin: 0;
+    padding: 12px 16px;
+    overflow-x: auto;
+    font-family: $mono;
+    font-size: var(--fs-14);
+    line-height: 22px;
+    color: var(--color-text);
+    white-space: pre;
+    background: transparent;
+    border: 0;
+  }
+
+  // Outputs
+  div.output_subarea {
+    min-width: 0;
+    max-width: 100%;
+    padding: 0;
+    overflow-x: auto;
+    @include type(body-small);
+  }
+
+  // Wide tables scroll sideways inside .output_subarea. Scroll shadows (pure CSS) show that
+  // the table continues: the covers move with the content, the shadows stay at the edges.
+  div.output_html {
+    background:
+      linear-gradient(to right, var(--color-bg) 30%, transparent) left / 40px 100% no-repeat local,
+      linear-gradient(to left, var(--color-bg) 30%, transparent) right / 40px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.18), transparent) left / 14px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.18), transparent) right / 14px 100% no-repeat scroll;
+  }
+
+  [data-theme="dark"] & div.output_html {
+    background:
+      linear-gradient(to right, var(--color-bg) 30%, transparent) left / 40px 100% no-repeat local,
+      linear-gradient(to left, var(--color-bg) 30%, transparent) right / 40px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.6), transparent) left / 14px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.6), transparent) right / 14px 100% no-repeat scroll;
+  }
+
+  div.output_text pre {
+    margin: 0;
+    padding: 12px 0 0;
+    font-family: $mono;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-text);
+    background: transparent;
+    border: 0;
+  }
+
+  // Output tables (e.g. pandas DataFrames): columns as wide as their content, one line per
+  // cell, the whole table scrolls sideways in .output_subarea. notebook.css sets
+  // table-layout: fixed, and article.scss gives tables width: 100% – together they squeeze
+  // many columns into the text width so the text overlaps.
+  // Separate borders (not collapsed): with border-collapse: collapse, browsers offset sticky
+  // cells by the table border and the scrolled content shows through a thin strip on the left.
+  // The frame is drawn on the scrolling container instead of the table.
+  .rendered_html table,
+  .output_html table {
+    display: table;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    overflow: visible;
+    font-size: 13px;
+    color: var(--color-text);
+    table-layout: auto;
+    border: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  div.output_html:has(table) {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-box);
+  }
+
+  .rendered_html th,
+  .rendered_html td {
+    padding: 6px 10px;
+    text-align: left;
+    white-space: nowrap;
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .rendered_html thead th {
+    border-bottom: 2px solid var(--color-border-strong);
+  }
+
+  .rendered_html tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  // The first column (row index or first value) stays in place while scrolling sideways,
+  // flush with the left edge of the frame
+  .output_html tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--color-bg);
+    box-shadow: inset -1px 0 0 var(--color-border);
+  }
+
+  .output_html tbody tr:nth-child(odd) {
+    background: transparent;
+  }
+
+  .output_png img,
+  .output_subarea img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    // Charts are drawn for a white page; keep them white in dark mode too (always-white token)
+    background: var(--fg-ffffff);
+  }
+}
+
+// --- "Zobrazit celou tabulku" (assets/scripts/notebook-tables.js) -----------------------
+.table-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px; // touch target
+  margin: 4px 0 0;
+  padding: 0 12px;
+  @include type(label-medium);
+  color: var(--color-link);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-outline-hover);
+  }
+
+  .icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.table-dialog {
+  box-sizing: border-box;
+  width: calc(100vw - 32px);
+  max-width: none;
+  height: calc(100vh - 32px);
+  max-height: none;
+  padding: 0;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-box);
+  box-shadow: var(--shadow-card-hover);
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.table-dialog__bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 8px 8px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table-dialog__title {
+  margin: 0;
+  @include type(title-medium);
+  color: var(--color-heading);
+}
+
+.table-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--color-link);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-hover-bg);
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+// The table itself uses the same styles as in the article (.jupyter .output_html)
+.table-dialog__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 20px;
+}
+
+// In the dialog the table isn't limited to the article column
+.table-dialog__body.prose {
+  max-width: none;
+}
+
+// The button sits in the content column of the output row (below the table)
+.prose .jupyter .table-expand {
+  grid-column: -2 / -1;
+  justify-self: start;
+
+  &[hidden] {
+    display: none;
   }
 }

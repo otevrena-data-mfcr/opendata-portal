@@ -97,7 +97,8 @@ $mobile: "(max-width: 760px)";
     border-top: 1px solid var(--color-border);
   }
 
-  // Markdown blockquote = note box ("Upozornění" in the design)
+  // Note box ("Upozornění" in the design): .callout, or a Markdown blockquote
+  .callout,
   blockquote {
     margin: 24px 0;
     padding: 16px 20px;

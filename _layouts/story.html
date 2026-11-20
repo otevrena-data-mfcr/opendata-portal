@@ -1,47 +1,64 @@
 ---
 layout: main
 ---
-{% assign story = page %}
-{% include page-header.html %}
+{%- comment -%}
+  Návod / analýza (proposal/design/navrh/Clanek.dc.html, variant "Návod"): the header shows
+  the type, date, author and source code link, the tool tags below the title. The text uses
+  the article layout (_sass/components/article.scss); Jupyter exports are styled in
+  _sass/stories/jupyter.scss. Related topics (front matter `topics`) are in the header.
+{%- endcomment -%}
+{%- assign story = page -%}
+{%- if story.type == "Analýza" -%}{%- assign type_key = "analyza" -%}{%- else -%}{%- assign type_key = "navod" -%}{%- endif -%}
 
-<div class="story">
+{%- capture meta -%}
+  <span class="story-type story-type--{{ type_key }}">
+    {%- if type_key == "analyza" %}{% include icons/bar-chart.svg %}{% else %}{% include icons/book.svg %}{% endif -%}
+    {{ story.type | default: "Návod" }}
+  </span>
+  <span>Aktualizováno <time datetime="{{ story.date | date: '%Y-%m-%d' }}">{{ story.date | date: "%-d. %-m. %Y" }}</time>
+    {%- if story.author and story.author_mail %} · <a href="mailto:{{ story.author_mail }}">{{ story.author }}</a>
+    {%- elsif story.author %} · {{ story.author }}{% endif -%}
+  </span>
+  {%- assign topics_count = story.topics | size -%}
+  {%- if topics_count > 0 %}
+  <span>{% if topics_count == 1 %}Téma{% else %}Témata{% endif %}:
+    {% for slug in story.topics -%}
+    {%- assign topic = site.topics | where: "slug", slug | first -%}
+    {%- if topic %}<a href="{{ topic.url }}">{{ topic.short_title | default: topic.title }}</a>{% unless forloop.last %}, {% endunless %}{% endif -%}
+    {%- endfor %}
+  </span>
+  {%- endif %}
+  {%- if story.sources %}
+  <span>Zdrojový kód:
+    {% for source in story.sources -%}
+    <a href="{{ source.url }}">{{ source.title }}<span class="visually-hidden"> (jiný web)</span>{% include icons/box-arrow-up-right.svg %}</a>{% unless forloop.last %}, {% endunless %}
+    {%- endfor %}
+  </span>
+  {%- endif %}
+{%- endcapture -%}
 
-  <div class="container">
+{%- capture after -%}
+  {%- for tag in story.tags %}<span class="format-tag format-tag--machine">{{ tag }}</span>{% endfor -%}
+{%- endcapture -%}
 
-    <div class="info text-muted small text-right">
-      <span class="item">Aktualizováno: {{story.date | date: "%e. %-m. %Y"}}</span>
+{%- assign tags_count = story.tags | size -%}
+{%- if tags_count > 0 -%}
+{% include page-header.html meta=meta after=after %}
+{%- else -%}
+{% include page-header.html meta=meta %}
+{%- endif %}
 
-      {% if story.author and story.author_mail %}<span class="item">Autor: <a href="mailto:{{page.author_mail}}">{{story.author}}</a></span>
-      {% elsif story.author %}<span class="item">Autor: {{story.author}}</span>
-      {% endif %}
-
-      {% if story.sources %}
-      <span class="item">
-        Zdrojový kód:
-        {% for source in story.sources %}<a href="{{source.url}}">{{source.title}}</a>{% if forloop.last == false %},{% endif %}{% endfor %}
-      </span>
-      {% endif %}
-
-      {% if story.topics %}
-      <span class="item">
-        Data:
-        {% for topic_slug in story.topics %}
-        {% assign topic = site.topics | where_exp:"item","item.slug == topic_slug" | first %}
-        <a href="{{topic.url}}">{{topic.short_title | default: topic.title}}</a>{% unless forloop.last %},{% endunless %}{% endfor %}
-      </span>
-      {% endif %}
-    </div>
-
-    <div class="disclaimer bg-light p-3 mt-3">
-      <p class="m-0 text-center">
-        <strong>Upozornění</strong>: Tento dokument slouží jako příklad práce s otevřenými daty a nepředstavuje oficiální stanovisko Ministerstva financí.
-      </p>
-    </div>
-
-    <div class="content mt-3 mb-5">
-      {{ content}}
-
-    </div>
-
+<section class="article" aria-label="Obsah návodu">
+  <div class="article__inner article__inner--no-aside">
+    {%- comment -%}
+      One column of max. 800 px for text, code and outputs alike; wide output tables scroll
+      sideways and can be opened full screen (assets/scripts/notebook-tables.js).
+      Related topics are in the header ("Téma: ..."), so there is no right column.
+    {%- endcomment %}
+    <article class="prose story">
+      <p class="callout" role="note"><strong>Upozornění:</strong> Tento dokument slouží jako příklad práce s otevřenými daty a nepředstavuje oficiální stanovisko Ministerstva financí.</p>
+      {{ content }}
+    </article>
   </div>
-</div>
+</section>
+<script src="/assets/scripts/notebook-tables.js" defer></script>
