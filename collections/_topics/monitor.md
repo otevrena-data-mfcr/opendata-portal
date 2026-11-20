@@ -43,7 +43,7 @@ V rámci datové sady MONITOR Státní pokladny najdete následující podříze
 
 Webová služba portálu MONITOR je určena k získání transakčních dat výkazů účetních jednotek. Dle požadavku uživatele lze získat transakční data výkazu pro účetní jednotku za jednotlivá období v podobě XML.
 
-[Popis webové služby](https://monitor.statnipokladna.gov.cz/datovy-katalog/webova-sluzby)
+[Popis webové služby](https://monitor.statnipokladna.gov.cz/datovy-katalog/webova-sluzba)
 
 # Licenční podmínky
 
