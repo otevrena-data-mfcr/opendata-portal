@@ -227,6 +227,12 @@ $mobile: "(max-width: 760px)";
     margin-top: 3px;
     color: var(--color-link);
   }
+
+  // The title text takes the free space (also the loading placeholder, which has no content)
+  > [data-dataset-title] {
+    flex: 1;
+    min-width: 0;
+  }
 }
 
 .dataset-box__desc {

@@ -30,9 +30,35 @@
     "  OPTIONAL { ?d dcat:distribution/dct:format ?format }\n" +
     "}";
 
-  fetch(list.getAttribute("data-sparql") + "?query=" + encodeURIComponent(query), {
+  // While loading: placeholder lines in each box (gov.cz skeleton). The fallback link text
+  // "Datová sada v katalogu" comes back if a dataset isn't found or the request fails.
+  function restore(box) {
+    var title = box.querySelector("[data-dataset-title]");
+    if (title.getAttribute("data-fallback")) title.textContent = title.getAttribute("data-fallback");
+    box.querySelector("[data-dataset-desc]").textContent = "";
+    box.removeAttribute("aria-busy");
+  }
+  if (window.PortalLoading) {
+    for (var b = 0; b < boxes.length; b++) {
+      var titleEl = boxes[b].querySelector("[data-dataset-title]");
+      titleEl.setAttribute("data-fallback", titleEl.textContent);
+      titleEl.textContent = "";
+      titleEl.appendChild(window.PortalLoading.skeletonLine("85%", "skeleton--title"));
+      var hidden = document.createElement("span");
+      hidden.className = "visually-hidden";
+      hidden.textContent = "Načítání datové sady…";
+      titleEl.appendChild(hidden);
+      var descEl = boxes[b].querySelector("[data-dataset-desc]");
+      descEl.appendChild(window.PortalLoading.skeletonLine("100%"));
+      descEl.appendChild(window.PortalLoading.skeletonLine("70%"));
+      boxes[b].setAttribute("aria-busy", "true");
+    }
+  }
+
+  var request = window.PortalLoading ? window.PortalLoading.fetch : fetch;
+  request(list.getAttribute("data-sparql") + "?query=" + encodeURIComponent(query), {
     headers: { Accept: "application/sparql-results+json" }
-  })
+  }, 20000)
     .then(function (response) {
       if (!response.ok) throw new Error("SPARQL: " + response.status);
       return response.json();
@@ -47,7 +73,11 @@
 
       for (var i = 0; i < boxes.length; i++) {
         var item = data[boxes[i].getAttribute("data-iri")];
-        if (!item) continue;
+        if (!item) {
+          restore(boxes[i]);
+          continue;
+        }
+        boxes[i].removeAttribute("aria-busy");
         boxes[i].querySelector("[data-dataset-title]").textContent = item.title;
         boxes[i].querySelector("[data-dataset-desc]").textContent = item.desc;
 
@@ -64,6 +94,7 @@
       }
     })
     .catch(function () {
+      for (var i = 0; i < boxes.length; i++) restore(boxes[i]);
       // Keep the fallback links
     });
 })();

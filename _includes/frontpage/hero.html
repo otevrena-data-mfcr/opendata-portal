@@ -63,6 +63,15 @@
       if (el) el.textContent = text;
     }
 
+    // Placeholders while loading (gov.cz skeleton); "–" stays if the stats can't be loaded
+    var values = root.querySelectorAll("[data-stat]");
+    if (window.PortalLoading) {
+      for (var i = 0; i < values.length; i++) {
+        values[i].textContent = "";
+        values[i].appendChild(window.PortalLoading.skeletonLine("3ch", "skeleton--title skeleton--inline"));
+      }
+    }
+
     fetch("/stats/stats.json")
       .then(function (response) {
         if (!response.ok) throw new Error(response.status);
@@ -82,7 +91,8 @@
         root.title = "Naposledy aktualizováno " + (date.valueOf() ? date.toLocaleString("cs") : data.timestamp);
       })
       .catch(function () {
-        // Keep the "–" placeholders when the stats are not available
+        // The stats are not available: back to "–"
+        for (var i = 0; i < values.length; i++) values[i].textContent = "–";
       });
   })();
 </script>

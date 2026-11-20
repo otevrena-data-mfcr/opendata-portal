@@ -11,6 +11,8 @@
   var CATALOG_URL = section.getAttribute("data-catalog") || "/catalog";
   var TOPICS_PREFIX = "https://data.mf.gov.cz/topics/";
 
+  // fetch with a time limit (assets/scripts/loading.js), so the placeholders never stay forever
+  var request = window.PortalLoading ? window.PortalLoading.fetch : function (u, o) { return fetch(u, o); };
   var list = section.querySelector("[data-updates-list]");
   var countEl = section.querySelector("[data-updates-count]");
   var countLabelEl = section.querySelector("[data-updates-count-label]");
@@ -31,7 +33,7 @@
   // the section only needs { iri, modified: Date } items, newest first.
   // ---------------------------------------------------------------------------------------
   function loadChanges() {
-    return fetch("/stats/distributions.json")
+    return request("/stats/distributions.json", {}, 20000)
       .then(function (response) {
         if (!response.ok) throw new Error("distributions.json: " + response.status);
         return response.json();
@@ -72,7 +74,7 @@
       "  OPTIONAL { ?d dcat:distribution/dct:format ?format }\n" +
       "}";
     var url = SPARQL_URL + "?query=" + encodeURIComponent(query);
-    return fetch(url, { headers: { Accept: "application/sparql-results+json" } })
+    return request(url, { headers: { Accept: "application/sparql-results+json" } }, 20000)
       .then(function (response) {
         if (!response.ok) throw new Error("SPARQL: " + response.status);
         return response.json();
@@ -163,11 +165,33 @@
     return li;
   }
 
-  function showStatus(message) {
+  // While loading: row-shaped placeholders (gov.cz skeleton) and a hidden text for screen readers
+  function showLoading() {
+    var L = window.PortalLoading;
+    if (!L) return;
     list.innerHTML = "";
-    list.appendChild(el("li", "recent-updates__status", message));
+    list.appendChild(el("li", "visually-hidden", "Načítání posledních změn…"));
+    for (var i = 0; i < LIMIT; i++) {
+      var li = el("li", "skeleton-card skeleton-card--row");
+      li.setAttribute("aria-hidden", "true");
+      li.appendChild(L.skeletonLine(["70%", "55%", "62%"][i % 3], "skeleton--title"));
+      li.appendChild(L.skeletonLine("35%", "skeleton--small"));
+      list.appendChild(li);
+    }
+    countEl.textContent = "";
+    countEl.appendChild(L.skeletonLine("2.5ch", "skeleton--title skeleton--inline"));
+  }
+
+  // Messages in the same box as on the search page; errors highlighted
+  function showStatus(message, isError) {
+    list.innerHTML = "";
+    list.appendChild(el("li", "search-note" + (isError ? " search-note--error" : ""), message));
     list.setAttribute("aria-busy", "false");
   }
+
+  var countLoaded = false;
+
+  showLoading();
 
   loadChanges()
     .then(function (changes) {
@@ -176,6 +200,7 @@
         return c.modified.getTime() >= since;
       }).length;
       countEl.textContent = recent.toLocaleString("cs");
+      countLoaded = true;
       countLabelEl.textContent =
         plural(recent, "datová sada aktualizována", "datové sady aktualizovány", "datových sad aktualizováno") +
         " za posledních " + DAYS + " dní";
@@ -199,6 +224,8 @@
       });
     })
     .catch(function () {
-      showStatus("Seznam změn se nepodařilo načíst.");
+      // Keep the count if it loaded and only the list failed
+      if (!countLoaded) countEl.textContent = "–";
+      showStatus("Seznam změn se teď nepodařilo načíst. Zkuste to prosím později.", true);
     });
 })();

@@ -1,0 +1,119 @@
+// Loading indicators, after the gov.cz design system 4.7 (gov-loading, gov-skeleton):
+// - spinner: the "loader" icon (components/loader.svg) rotating once per 4 s (gov-spin-animation)
+// - skeleton: placeholder shapes pulsing every 1.5 s (gov-skeleton.pulse)
+// Created by assets/scripts/loading.js. With prefers-reduced-motion nothing moves.
+
+@keyframes portal-spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes portal-pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.loader {
+  display: inline-flex;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--color-link);
+
+  .icon {
+    width: 100%;
+    height: 100%;
+    animation: portal-spin 4s linear infinite;
+  }
+}
+
+.loader--s {
+  width: 14px;
+  height: 14px;
+}
+
+// Spinner with a text, e.g. "Hledáme v katalogu datových sad…"
+.loading-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 18px;
+  @include type(body-medium);
+  color: var(--color-text);
+  background: var(--color-bg-tint);
+  border-radius: var(--radius-box);
+}
+
+// Placeholder shapes
+.skeleton {
+  display: block;
+  height: 14px;
+  background: var(--color-border);
+  border-radius: var(--radius-tag);
+  animation: portal-pulse 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: 0.5s;
+}
+
+.skeleton--small {
+  height: 12px;
+}
+
+.skeleton--title {
+  height: 20px;
+}
+
+.skeleton--inline {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Same size and frame as the result / row cards, so the page doesn't jump when results arrive
+.skeleton-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  height: 156px;
+  padding: 20px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+
+  @media (max-width: 760px) {
+    padding: 16px;
+  }
+}
+
+// Compact rows (homepage "Naposledy aktualizované datové sady")
+.skeleton-card--row {
+  height: auto;
+  padding: 16px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader .icon,
+  .skeleton {
+    animation: none;
+  }
+}
