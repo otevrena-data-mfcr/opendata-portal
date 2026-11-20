@@ -1,0 +1,9 @@
+---
+layout: null
+sitemap: false
+---
+# Portál otevřených dat Ministerstva financí
+User-agent: *
+Disallow: /cms/
+
+Sitemap: {{ site.url }}/sitemap.xml

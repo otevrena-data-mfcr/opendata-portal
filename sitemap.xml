@@ -1,0 +1,26 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  Machine-readable site map for search engines (linked from robots.txt). Generated from the site
+  content like /mapa-stranek/. Pages with `sitemap: false` in front matter, redirects and pages
+  without a title (except the homepage) are left out.
+{%- endcomment -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- comment -%}
+  site.html_pages, not site.pages: the "pages" collection (collections/_pages) shadows site.pages.
+{%- endcomment -%}
+{%- assign documents = site.topics | concat: site.stories | concat: site.api | concat: site.pages %}
+{%- for p in site.html_pages %}
+  {%- if p.sitemap != false and p.redirect == nil %}{% if p.title or p.url == "/" %}
+  <url><loc>{{ site.url }}{{ p.url | replace: "/index.html", "/" }}</loc></url>
+  {%- endif %}{% endif %}
+{%- endfor %}
+{%- for doc in documents %}
+  {%- if doc.sitemap != false %}
+  <url><loc>{{ site.url }}{{ doc.url }}</loc>{% if doc.collection == "stories" %}<lastmod>{{ doc.date | date: "%Y-%m-%d" }}</lastmod>{% endif %}</url>
+  {%- endif %}
+{%- endfor %}
+</urlset>
