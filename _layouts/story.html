@@ -31,7 +31,7 @@ layout: main
   {%- if story.sources %}
   <span>Zdrojový kód:
     {% for source in story.sources -%}
-    <a href="{{ source.url }}">{{ source.title }}<span class="visually-hidden"> (jiný web)</span>{% include icons/box-arrow-up-right.svg %}</a>{% unless forloop.last %}, {% endunless %}
+    <a href="{{ source.url }}">{{ source.title }}<span class="visually-hidden" data-external-note> (jiný web)</span>{% include icons/box-arrow-up-right.svg %}</a>{% unless forloop.last %}, {% endunless %}
     {%- endfor %}
   </span>
   {%- endif %}

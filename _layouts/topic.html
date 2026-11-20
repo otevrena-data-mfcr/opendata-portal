@@ -96,7 +96,7 @@ layout: main
           <li>
             <a href="{{ link.url }}" class="side-card">
               <span class="side-card__text">
-                <span class="side-card__title">{{ link.title }}<span class="visually-hidden"> (jiný web)</span></span>
+                <span class="side-card__title">{{ link.title }}<span class="visually-hidden" data-external-note> (jiný web)</span></span>
                 {%- if link.description %}<span class="side-card__desc">{{ link.description }}</span>{% endif %}
               </span>
               {% include icons/box-arrow-up-right.svg %}
