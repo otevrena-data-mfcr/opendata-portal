@@ -1,9 +1,17 @@
 ---
 layout: main
 ---
-
+{%- comment -%}
+  Text page: page header and one text column of max. 800 px, the same as the articles
+  (.article / .prose in _sass/components/article.scss). Used by the API detail pages
+  (_layouts/api.html) and Prohlášení o přístupnosti.
+{%- endcomment -%}
 {% include page-header.html %}
 
-<div class="container py-5 md-content">
-  {{content}}
-</div>
+<section class="article" aria-label="Obsah stránky">
+  <div class="article__inner article__inner--no-aside">
+    <article class="prose">
+      {{ content }}
+    </article>
+  </div>
+</section>

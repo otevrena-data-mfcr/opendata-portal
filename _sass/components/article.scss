@@ -112,8 +112,11 @@ $mobile: "(max-width: 760px)";
     }
   }
 
-  // Tables scroll sideways on narrow screens instead of breaking the layout
-  table {
+  // Markdown tables scroll sideways on narrow screens instead of breaking the layout.
+  // Only content tables (no class, or Bootstrap's .table used in topic texts): embedded tools
+  // (Swagger UI, YASGUI) style their own tables.
+  table:not([class]),
+  table.table {
     display: block;
     width: 100%;
     max-width: 100%;
