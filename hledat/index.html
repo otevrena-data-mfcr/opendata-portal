@@ -1,0 +1,79 @@
+---
+layout: main
+title: Výsledky vyhledávání
+sitemap: false # search results
+redirect_from:
+  - /search/
+---
+{%- comment -%}
+  Site-wide search results (proposal/design/navrh/Vyhledavani.dc.html), rendered by
+  assets/scripts/site-search.js from ?q= (and ?typ= for the selected tab):
+  - Průvodce daty, Návody a analýzy, API a ostatní stránky: from /hledat/index.json
+  - Datové sady: from the catalog via SPARQL
+  - V datech: values inside selected datasets, from the search service /lod/search (BETA)
+  Tabs follow the ARIA tabs pattern (arrow keys move between tabs).
+  Styles: _sass/components/site-search.scss.
+{%- endcomment -%}
+<section class="search-header">
+  <div class="search-header__inner">
+    {% include breadcrumbs.html %}
+    <h1 class="page-header__title">Výsledky vyhledávání</h1>
+
+    <form role="search" action="/hledat/" method="get" class="search-page-form">
+      <label for="site-search" class="search-page-form__label">Hledat na celém portálu</label>
+      <div class="search-page-form__row">
+        <span class="search-page-form__field">
+          {% include icons/search.svg %}
+          <input id="site-search" name="q" type="search" class="search-page-form__input search-form__input" placeholder="Datové sady, články, návody…" autocomplete="off">
+        </span>
+        <button type="submit" class="search-page-form__button">Hledat</button>
+      </div>
+    </form>
+
+    <p class="search-header__summary" role="status" data-search-summary>
+      <noscript>Vyhledávání potřebuje zapnutý JavaScript. Obsah můžete procházet přes hlavní navigaci nebo <a href="/mapa-stranek/">mapu stránek</a>.</noscript>
+    </p>
+  </div>
+
+  <div class="search-header__inner search-header__inner--tabs">
+    <div class="search-tabs" role="tablist" aria-label="Typ výsledků" data-search-tabs hidden>
+      <button type="button" role="tab" class="search-tab" id="tab-vse" aria-controls="search-panel" aria-selected="true" data-tab="vse">Vše<span class="search-tab__count" data-count="vse">0</span></button>
+      <button type="button" role="tab" class="search-tab" id="tab-datove-sady" aria-controls="search-panel" aria-selected="false" tabindex="-1" data-tab="datove-sady">Datové sady<span class="search-tab__count" data-count="datove-sady">0</span></button>
+      <button type="button" role="tab" class="search-tab" id="tab-pruvodce" aria-controls="search-panel" aria-selected="false" tabindex="-1" data-tab="pruvodce">Průvodce daty<span class="search-tab__count" data-count="pruvodce">0</span></button>
+      <button type="button" role="tab" class="search-tab" id="tab-navody" aria-controls="search-panel" aria-selected="false" tabindex="-1" data-tab="navody">Návody a analýzy<span class="search-tab__count" data-count="navody">0</span></button>
+      <button type="button" role="tab" class="search-tab" id="tab-ostatni" aria-controls="search-panel" aria-selected="false" tabindex="-1" data-tab="ostatni">API a ostatní stránky<span class="search-tab__count" data-count="ostatni">0</span></button>
+      <button type="button" role="tab" class="search-tab" id="tab-data" aria-controls="search-panel" aria-selected="false" tabindex="-1" data-tab="data">V datech<span class="search-tab__count" data-count="data">0</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="search-results" aria-label="Výsledky">
+  <div class="search-results__inner" id="search-panel" role="tabpanel" aria-labelledby="tab-vse" data-search-panel
+       data-sparql="{{ site.sparql_url }}" data-catalog="{{ site.catalog_url }}"></div>
+</section>
+
+{%- comment -%} Icons and the empty state, cloned by the script {%- endcomment %}
+<template data-icon="pruvodce">{% include icons/journal-text.svg %}</template>
+<template data-icon="navod">{% include icons/book.svg %}</template>
+<template data-icon="analyza">{% include icons/bar-chart.svg %}</template>
+<template data-icon="api">{% include icons/plug.svg %}</template>
+<template data-icon="stranka">{% include icons/file-earmark-text.svg %}</template>
+<template data-icon="chevron">{% include icons/chevron-right.svg %}</template>
+<template data-icon="arrow">{% include icons/arrow-right.svg %}</template>
+<template data-icon="database">{% include icons/database.svg %}</template>
+{%- comment -%} Explanation on the "V datech" tab; the service searches these datasets {%- endcomment %}
+<template data-in-data-info>
+  <p class="search-note">Hledání v datech (zkušební provoz) prochází hodnoty v datových sadách Faktury Ministerstva financí, Smlouvy Ministerstva financí a v Centrální evidenci dotací (dotace a příjemci pomoci). Najde například dodavatele, číslo smlouvy nebo příjemce dotace.</p>
+</template>
+<template data-empty>
+  <div class="search-empty">
+    <h2 class="search-empty__title" data-empty-title></h2>
+    <p class="search-empty__text">Zkontrolujte překlepy, zkuste obecnější nebo kratší slovo, případně procházejte katalog datových sad nebo Průvodce daty.</p>
+    <div class="search-empty__actions">
+      <a href="{{ site.catalog_url }}" class="button button--primary">Katalog datových sad</a>
+      <a href="/pruvodce-daty/" class="button button--outline">Průvodce daty</a>
+    </div>
+  </div>
+</template>
+
+<script src="/assets/scripts/site-search.js" defer></script>

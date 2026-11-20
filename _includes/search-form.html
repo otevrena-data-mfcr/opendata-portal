@@ -1,8 +1,8 @@
 {%- comment -%}
   Site-wide search form. Parameters: id (input id, must be unique), class (extra class).
-  Submits to the search page as ?q= (planned URL: /hledat).
+  Submits to the search results page /hledat/ as ?q=.
 {%- endcomment -%}
-<form role="search" action="/search/" method="get" class="search-form {{ include.class }}">
+<form role="search" action="/hledat/" method="get" class="search-form {{ include.class }}">
   <label for="{{ include.id }}" class="visually-hidden">Hledat na celém portálu</label>
   <input id="{{ include.id }}" name="q" type="search" class="search-form__input" placeholder="Hledat na celém portálu" autocomplete="off">
   <button type="submit" class="search-form__button" aria-label="Hledat">

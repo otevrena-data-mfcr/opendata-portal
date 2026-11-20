@@ -1,0 +1,28 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  Search index for /hledat/ (assets/scripts/site-search.js). One item per page, grouped as in the
+  design: pruvodce (Průvodce daty articles), navody (stories), ostatni (API pages and text pages).
+  Datasets are not here: they are searched in the catalog via SPARQL.
+  `text` is the page content without markup, shortened to keep the file small.
+{%- endcomment -%}
+{%- assign items = "" | split: "" -%}
+[
+{%- for topic in site.topics %}
+  {"group":"pruvodce","type":"Průvodce daty","title":{{ topic.short_title | default: topic.title | jsonify }},"fullTitle":{{ topic.title | jsonify }},"desc":{{ topic.description | default: "" | jsonify }},"url":{{ topic.url | jsonify }},"text":{{ topic.content | strip_html | normalize_whitespace | truncate: 3000, "" | jsonify }}},
+{%- endfor %}
+{%- for story in site.stories %}
+  {%- capture meta %}{{ story.date | date: "%-d. %-m. %Y" }}{% if story.author %} · {{ story.author }}{% endif %}{% endcapture %}
+  {"group":"navody","type":{{ story.type | default: "Návod" | jsonify }},"title":{{ story.title | jsonify }},"desc":{{ story.description | default: "" | jsonify }},"meta":{{ meta | strip | jsonify }},"url":{{ story.url | jsonify }},"tags":{{ story.tags | join: " " | jsonify }},"text":{{ story.content | strip_html | normalize_whitespace | truncate: 3000, "" | jsonify }}},
+{%- endfor %}
+{%- for api in site.api %}
+  {"group":"ostatni","type":"API","title":{{ api.title | jsonify }},"desc":{{ api.description | default: "" | jsonify }},"url":{{ api.url | jsonify }},"text":{{ api.content | strip_html | normalize_whitespace | truncate: 3000, "" | jsonify }}},
+{%- endfor %}
+{%- comment -%} Text pages (O portálu, Podmínky užití dat, Prohlášení o přístupnosti, Mapa stránek) {%- endcomment -%}
+{%- assign text_pages = site.html_pages | where: "layout", "page" %}
+{%- for p in text_pages %}
+  {"group":"ostatni","type":"Stránka","title":{{ p.title | jsonify }},"desc":{{ p.description | default: "" | jsonify }},"url":{{ p.url | replace: "/index.html", "/" | jsonify }},"text":{{ p.content | strip_html | normalize_whitespace | truncate: 3000, "" | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]
