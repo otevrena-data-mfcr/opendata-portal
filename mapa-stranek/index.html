@@ -13,10 +13,7 @@ description: Přehled všech stránek Portálu otevřených dat Ministerstva fin
 {%- assign apis = site.api | sort_natural: "title" -%}
 {%- comment -%} site.html_pages: the "pages" collection (collections/_pages) shadows site.pages {%- endcomment -%}
 {%- assign terms_page = site.html_pages | where: "url", "/podminky-uziti-dat/" | first -%}
-{%- assign accessibility_page = site.html_pages | where: "url", "/prohlaseni-o-pristupnosti/" | first -%}
-{%- if accessibility_page == nil -%}
-  {%- assign accessibility_page = site.documents | where: "url", "/pages/accessibility.html" | first -%}
-{%- endif %}
+{%- assign accessibility_page = site.html_pages | where: "url", "/prohlaseni-o-pristupnosti/" | first %}
 
 <h2 id="data">Data</h2>
 <ul>

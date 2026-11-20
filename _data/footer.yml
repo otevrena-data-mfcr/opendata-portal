@@ -27,7 +27,7 @@
 - title: O portálu
   links:
     - title: Prohlášení o přístupnosti
-      url: /pages/accessibility.html # planned: /prohlaseni-o-pristupnosti
+      url: /prohlaseni-o-pristupnosti/
     - title: Podmínky užití dat
       url: /podminky-uziti-dat # planned page
     - title: Aktuální stav služeb
