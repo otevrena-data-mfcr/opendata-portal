@@ -97,19 +97,15 @@ $mobile: "(max-width: 760px)";
     border-top: 1px solid var(--color-border);
   }
 
-  // Note box ("Upozornění" in the design): .callout, or a Markdown blockquote
-  .callout,
+  // Messages in the text (_sass/components/message.scss); a Markdown blockquote is an info message
+  .message,
   blockquote {
     margin: 24px 0;
-    padding: 16px 20px;
-    @include type(body-medium);
-    background: var(--color-bg-tint);
-    border-left: 4px solid var(--color-link);
-    border-radius: var(--radius-box);
+  }
 
-    > :last-child {
-      margin-bottom: 0;
-    }
+  blockquote {
+    @extend .message;
+    @extend .message--info;
   }
 
   // Markdown tables scroll sideways on narrow screens instead of breaking the layout.

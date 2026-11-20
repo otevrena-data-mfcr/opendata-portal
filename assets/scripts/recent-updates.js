@@ -185,7 +185,7 @@
   // Messages in the same box as on the search page; errors highlighted
   function showStatus(message, isError) {
     list.innerHTML = "";
-    list.appendChild(el("li", "search-note" + (isError ? " search-note--error" : ""), message));
+    list.appendChild(el("li", "message " + (isError ? "message--warning" : "message--info"), message));
     list.setAttribute("aria-busy", "false");
   }
 

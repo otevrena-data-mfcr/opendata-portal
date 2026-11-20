@@ -4,7 +4,7 @@
 // Shared loading indicators (gov.cz design system: gov-loading spinner, gov-skeleton).
 // Styles: _sass/components/loading.scss. Used by search, the homepage and the article template.
 //
-//   PortalLoading.spinner("Hledáme v katalogu…")  -> <p class="loading-note"> with the spinner
+//   PortalLoading.spinner("Hledáme v katalogu…")  -> info message with the spinner (message.scss)
 //   PortalLoading.skeletonCards(3)                -> <ul> of card-shaped placeholders
 //   PortalLoading.skeletonLine("60%")             -> one placeholder line
 //   PortalLoading.slow(note, "Odpovídá pomaleji…", 5000) -> change the text if it takes long
@@ -26,7 +26,7 @@
 
   function spinner(text) {
     var p = document.createElement("p");
-    p.className = "loading-note";
+    p.className = "message message--info message--loading";
     p.appendChild(spinnerIcon());
     var label = document.createElement("span");
     label.className = "loading-note__text";

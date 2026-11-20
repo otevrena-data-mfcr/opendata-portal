@@ -252,28 +252,6 @@ $mobile: "(max-width: 760px)";
   }
 }
 
-.search-note {
-  margin: 0;
-  padding: 14px 18px;
-  @include type(body-medium);
-  color: var(--color-text);
-  background: var(--color-bg-tint);
-  border-radius: var(--radius-box);
-
-  a {
-    font-weight: 500;
-    text-decoration: underline;
-  }
-}
-
-.search-note--error {
-  color: var(--status-warn-fg);
-  background: var(--status-warn-bg);
-
-  a {
-    color: inherit;
-  }
-}
 
 .result-list {
   display: flex;

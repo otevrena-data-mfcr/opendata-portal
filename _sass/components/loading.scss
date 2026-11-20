@@ -40,18 +40,8 @@
   height: 14px;
 }
 
-// Spinner with a text, e.g. "Hledáme v katalogu datových sad…"
-.loading-note {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-  padding: 14px 18px;
-  @include type(body-medium);
-  color: var(--color-text);
-  background: var(--color-bg-tint);
-  border-radius: var(--radius-box);
-}
+// Spinner with a text: a message (message.scss) with the spinner in place of the icon,
+// created by PortalLoading.spinner() with the classes "message message--info message--loading"
 
 // Placeholder shapes
 .skeleton {

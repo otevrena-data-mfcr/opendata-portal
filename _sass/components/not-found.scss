@@ -1,14 +1,9 @@
 // Page not found (404.html). Uses tokens from tokens.css; the large "404" is a decorative
 // size from the design (proposal/design/navrh/Chyba404.dc.html) outside the type scale.
 
+// White page: the tip is an info message (light blue), which would blend into a light blue page
 .not-found {
-  background: var(--color-bg-tint);
-}
-
-// <main> is at least as tall as the window (layout.scss), so color all of it on this page,
-// not just the section: no white band between the content and the footer.
-main:has(> .not-found) {
-  background: var(--color-bg-tint);
+  background: var(--color-bg);
 }
 
 .not-found__inner {
@@ -55,18 +50,8 @@ main:has(> .not-found) {
   text-align: left;
 }
 
-.not-found__tip {
+// Info message (message.scss), limited to the text width (selector beats .message's margin)
+.not-found__inner .not-found__tip {
   max-width: 720px;
-  margin: 8px 0 0;
-  padding: 14px 18px;
-  @include type(body-medium);
-  color: var(--color-text);
-  text-align: left;
-  background: var(--color-bg);
-  border-left: 4px solid var(--color-link);
-  border-radius: var(--radius-box);
-
-  a {
-    text-decoration: underline;
-  }
+  margin-top: 8px;
 }

@@ -224,7 +224,7 @@
 
   function loadingStatus(text, slowText, cards) {
     var L = window.PortalLoading;
-    if (!L) return el("p", "search-note", text);
+    if (!L) return el("p", "message message--info", text);
     var wrap = document.createDocumentFragment();
     wrap.appendChild(L.spinner(isSlow() ? slowText : text));
     if (cards) wrap.appendChild(L.skeletonCards(cards));
@@ -234,13 +234,13 @@
   function asyncStatus(key) {
     if (key === "data") {
       if (state.inData === "loading") return loadingStatus("Hledáme v datech…", "Hledání v datech trvá déle než obvykle, ještě chvíli počkejte…", state.tab === "data" ? 2 : 0);
-      if (state.inData === "error") return el("p", "search-note search-note--error", "Hledání v datech teď není dostupné. Zkuste to prosím později.");
+      if (state.inData === "error") return el("p", "message message--warning", "Hledání v datech teď není dostupné. Zkuste to prosím později.");
       return null;
     }
     if (key !== "datove-sady") return null;
     if (state.datasets === "loading") return loadingStatus("Hledáme v katalogu datových sad…", "Katalog datových sad odpovídá pomaleji než obvykle, ještě chvíli počkejte…", state.tab === "vse" ? 1 : 3);
     if (state.datasets === "error") {
-      var p = el("p", "search-note search-note--error", "Datové sady se teď nepodařilo vyhledat. Zkuste to prosím později nebo procházejte ");
+      var p = el("p", "message message--warning", "Datové sady se teď nepodařilo vyhledat. Zkuste to prosím později nebo procházejte ");
       var link = el("a", null, "katalog datových sad");
       link.href = CATALOG_URL;
       p.appendChild(link);
@@ -309,7 +309,7 @@
       }
       if (status) section.appendChild(status);
       if (key === "datove-sady" && state.tab === "datove-sady" && items.length) {
-        var hint = el("p", "search-note", "Potřebujete výsledky filtrovat podle tématu, poskytovatele nebo formátu? ");
+        var hint = el("p", "message message--info", "Potřebujete výsledky filtrovat podle tématu, poskytovatele nebo formátu? ");
         var link = el("a", null, "Otevřít katalog datových sad");
         link.href = CATALOG_URL;
         hint.appendChild(link);
@@ -337,7 +337,7 @@
       panel.insertBefore(empty, panel.firstChild);
     } else if (!shown && state.tab !== "vse" && !panel.childNodes.length) {
       // An empty tab while other tabs have results
-      panel.appendChild(el("p", "search-note", "V této kategorii jsme pro „" + query + "“ nic nenašli. Podívejte se na ostatní záložky."));
+      panel.appendChild(el("p", "message message--info", "V této kategorii jsme pro „" + query + "“ nic nenašli. Podívejte se na ostatní záložky."));
     }
   }
 

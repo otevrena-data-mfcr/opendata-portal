@@ -22,7 +22,7 @@ Toto prohlášení o přístupnosti se vztahuje na internetové stránky data.mf
 
 # Stav souladu
 
-<p class="callout" role="note"><strong>Stav souladu:</strong> Tyto internetové stránky jsou částečně v souladu se zákonem č. 99/2019 Sb., a to z důvodu nesouladu uvedeného níže.</p>
+<p class="message message--info" role="note"><strong>Stav souladu:</strong> Tyto internetové stránky jsou částečně v souladu se zákonem č. 99/2019 Sb., a to z důvodu nesouladu uvedeného níže.</p>
 
 Posouzení vychází z normy EN 301 549 a požadavků WCAG 2.1 úrovně A a AA.
 
