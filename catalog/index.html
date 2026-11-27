@@ -10,6 +10,9 @@ layout: main
                     ordering="arq_collation"
                     cors-gateway="{{site.gateway_url}}"
                     hide-child="false"
-                    themes-prefix="{{site.site_url}}/topics/"></opendata-catalog>
+                    themes-prefix="{{site.site_url}}/topics/"
+                    breadcrumbs="false"></opendata-catalog>
+  {%- comment %} Breadcrumbs in the page header continue with the catalog's trail (catalog 2.0+) {% endcomment %}
+  <script src="/assets/scripts/catalog-breadcrumbs.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@otevrena-data-mfcr/opendata-catalog@1.4.4/package/catalog.min.js"></script>
 </div>
