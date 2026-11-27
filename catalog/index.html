@@ -2,17 +2,19 @@
 layout: main
 ---
 
-{% include page-header.html title="Katalog datových sad" %}
+{% include page-header.html title="Katalog datových sad" perex="Všechny otevřené datové sady Ministerstva financí a podřízených organizací." %}
 
-<div class="container">
-  <opendata-catalog
-                    endpoint="{{site.sparql_url}}"
-                    ordering="arq_collation"
-                    cors-gateway="{{site.gateway_url}}"
-                    hide-child="false"
-                    themes-prefix="{{site.site_url}}/topics/"
-                    breadcrumbs="false"></opendata-catalog>
-  {%- comment %} Breadcrumbs in the page header continue with the catalog's trail (catalog 2.0+) {% endcomment %}
-  <script src="/assets/scripts/catalog-breadcrumbs.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@otevrena-data-mfcr/opendata-catalog@1.4.4/package/catalog.min.js"></script>
-</div>
+<section class="catalog-page" aria-label="Katalog datových sad">
+  <div class="catalog-page__inner">
+    <opendata-catalog
+      endpoint="{{site.sparql_url}}"
+      ordering="arq_collation"
+      cors-gateway="{{site.gateway_url}}"
+      hide-child="false"
+      themes-prefix="{{site.site_url}}/topics/"
+      page-header="false"></opendata-catalog>
+    {%- comment %} The page header shows the catalog's current page: breadcrumbs, title, perex (catalog 2.0+) {% endcomment %}
+    <script src="/assets/scripts/catalog-page-header.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@otevrena-data-mfcr/opendata-catalog@1.4.4/package/catalog.min.js"></script>
+  </div>
+</section>

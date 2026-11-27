@@ -1,0 +1,15 @@
+// Catalog page (catalog/index.html): the <opendata-catalog> component below the page header,
+// with the same container and spacing as the other lists (api-list, story-list).
+
+$mobile: "(max-width: 760px)";
+
+.catalog-page__inner {
+  box-sizing: border-box;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 32px 24px var(--section-pad-y);
+
+  @media #{$mobile} {
+    padding: 24px 16px var(--section-pad-y-mobile);
+  }
+}
