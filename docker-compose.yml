@@ -3,7 +3,8 @@ services:
     # Připnutá verze: Gemfile.lock je z roku 2020 a nefunguje s Ruby 3.4 v jekyll/jekyll:latest
     image: jekyll/jekyll:4.2.0
     platform: linux/amd64
-    command: jekyll serve --force_polling --config _config.yml,_config_dev.yml
+    # CATALOG_DEV=1 docker compose up: the catalog from its local dev server (_config_catalog_dev.yml)
+    command: jekyll serve --force_polling --config _config.yml,_config_dev.yml${CATALOG_DEV:+,_config_catalog_dev.yml}
     environment:
       JEKYLL_ENV: docker
     ports:

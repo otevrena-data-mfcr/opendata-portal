@@ -10,11 +10,25 @@ layout: main
       endpoint="{{site.sparql_url}}"
       ordering="arq_collation"
       cors-gateway="{{site.gateway_url}}"
-      hide-child="false"
+      hide-child="{{site.catalog.hide_child}}"
+      {%- if site.catalog.contact_email != "" %}
+      contact-email="{{site.catalog.contact_email}}"
+      {%- endif %}
       themes-prefix="{{site.site_url}}/topics/"
       page-header="false"></opendata-catalog>
-    {%- comment %} The page header shows the catalog's current page: breadcrumbs, title, perex (catalog 2.0+) {% endcomment %}
+    {%- comment %} The page header shows the catalog's current page: breadcrumbs, title, perex and
+    on a dataset's page "Součást", facts and Průvodce daty (catalog 2.0+); its icons: {% endcomment %}
+    <template id="catalog-header-icons">
+      {%- include icons/folder2-open.svg -%}
+      {%- include icons/clock.svg -%}
+      {%- include icons/file-earmark-text.svg -%}
+      {%- include icons/box-arrow-up-right.svg -%}
+      {%- include icons/journal-text.svg -%}
+      {%- include icons/arrow-right.svg -%}
+    </template>
     <script src="/assets/scripts/catalog-page-header.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@otevrena-data-mfcr/opendata-catalog@1.4.4/package/catalog.min.js"></script>
+    {%- for script in site.catalog.scripts %}
+    <script src="{{ script }}"></script>
+    {%- endfor %}
   </div>
 </section>

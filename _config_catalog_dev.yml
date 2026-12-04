@@ -1,0 +1,14 @@
+# Local development of the portal together with the catalog (opendata-catalog repository):
+#   1. in opendata-catalog/catalog: npm run dev        (the catalog's dev server, port 4200)
+#   2. here: CATALOG_DEV=1 docker compose up           (the portal, port 4000)
+#   3. http://localhost:4000/catalog/
+# The catalog page then loads the catalog's scripts from its dev server instead of the release
+# (_config.yml) and has the attributes of catalog 2.0. Changes of the catalog: reload the page.
+catalog:
+  scripts:
+    - "http://localhost:4200/runtime.js"
+    - "http://localhost:4200/polyfills.js"
+    - "http://localhost:4200/vendor.js"
+    - "http://localhost:4200/main.js"
+  hide_child: "true"
+  contact_email: "otevrenadata@mf.gov.cz"

@@ -14,6 +14,15 @@ gateway_url: "https://data.mf.gov.cz/gateway/"
 uredni_deska_url: "https://data.mf.gov.cz/uredni-deska/uredni-deska.json"
 catalog_url: "/catalog"
 
+# The catalog component on /catalog (catalog/index.html): a pinned release from npm.
+# Local development against the catalog's dev server: _config_catalog_dev.yml.
+catalog:
+  scripts:
+    - "https://cdn.jsdelivr.net/npm/@otevrena-data-mfcr/opendata-catalog@1.4.4/package/catalog.min.js"
+  # With catalog 2.0: "true" (browsing starts with the series) and the contact e-mail
+  hide_child: "false"
+  contact_email: ""
+
 # BUILD SETTINGS
 url: https://data.mf.gov.cz
 exclude:
