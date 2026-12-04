@@ -27,7 +27,7 @@ Rozpočtová skladba se řídí [vyhláškou č. 323/2002 Sb. - Vyhláška o roz
 
 Číselníky se mění zpravidla jednou do roka, kontrola pro otevřená data probíhá jednou měsíčně.
 
-Pokud potřebujete nejrychlejší aktualizaci, doporučujeme data ve formátu XML na adrese [https://downloads.statnipokladna.cz/ciselniky](https://downloads.statnipokladna.cz/ciselniky).
+Pokud potřebujete nejrychlejší aktualizaci, doporučujeme číselníky přímo v [datovém katalogu MONITORu](https://monitor.statnipokladna.gov.cz/datovy-katalog/ciselniky).
 
 ## Odpovědnostní třídění (kapitoly)
 

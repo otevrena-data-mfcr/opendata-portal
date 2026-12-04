@@ -13,13 +13,13 @@ stories:
 
 links:
   - title: Vývoj stavebního spoření na webu MF
-    url: https://www.mfcr.cz/cs/financni-trh/stavebni-sporeni/vyvoj-stavebniho-sporeni
+    url: https://mf.gov.cz/cs/financni-trh/stavebni-sporeni/vyvoj-stavebniho-sporeni
 ---
 
 
 # Popis
 
-Soubor obsahuje základní ukazatele vývoje stavebního spoření v České republice zveřejňovaná na [webových stránkách ministerstva](https://www.mfcr.cz/cs/soukromy-sektor/stavebni-sporeni/vyvoj-stavebniho-sporeni) upravená do strojově čitelného formátu.
+Soubor obsahuje základní ukazatele vývoje stavebního spoření v České republice zveřejňovaná na [webových stránkách ministerstva](https://mf.gov.cz/cs/financni-trh/stavebni-sporeni/vyvoj-stavebniho-sporeni) upravená do strojově čitelného formátu.
 
 # Struktura datové sady
 

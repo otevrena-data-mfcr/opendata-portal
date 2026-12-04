@@ -12,7 +12,7 @@ datasets:
 
 # Popis
 
-Obecné informace o mezinárodních arbitrážích jsou k dispozici na [webových stránkách ministerstva](https://www.mfcr.cz/cs/zahranicni-sektor/ochrana-financnich-zajmu/arbitraze). Jako datovou sadu zde uvádíme náklady státu za právní služby s nimi souvisejícími. Tento soubor vznikl úpravou kontingenční tabulky, která je spolu s vysvětlením jednotlivých částek zveřejěněna [zde](https://www.mfcr.cz/cs/zahranicni-sektor/ochrana-financnich-zajmu/arbitraze/prehled-nakladu-za-pravni-sluzby).
+Obecné informace o mezinárodních arbitrážích jsou k dispozici na [webových stránkách ministerstva](https://mf.gov.cz/cs/zahranici-a-eu/ochrana-financnich-zajmu/arbitraze). Jako datovou sadu zde uvádíme náklady státu za právní služby s nimi souvisejícími. Tento soubor vznikl úpravou kontingenční tabulky, která je spolu s vysvětlením jednotlivých částek zveřejěněna [zde](https://mf.gov.cz/cs/zahranici-a-eu/ochrana-financnich-zajmu/arbitraze/prehled-nakladu-za-pravni-sluzby).
 
 # Struktura
 

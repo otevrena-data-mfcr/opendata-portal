@@ -10,12 +10,12 @@ datasets:
   
 links:
   - title: Penzijní připojištění a spoření na webu MF
-    url: https://www.mfcr.cz/cs/financni-trh/soukrome-penzijni-systemy/iii-pilir-doplnkove-penzijni-sporeni-a-p/vyvoj-penzijniho-pripojisteni
+    url: https://mf.gov.cz/cs/financni-trh/soukrome-penzijni-systemy/iii-pilir-doplnkove-penzijni-sporeni-a-p/vyvoj-penzijniho-pripojisteni
 ---
 
 # Úvod
 
-Základní ukazatele vývoje penzijního připojištění a doplňkového penzijního spoření v České republice. Soubor obsahuje data zveřejňovaná na [webových stránkách ministerstva](https://www.mfcr.cz/cs/soukromy-sektor/soukrome-penzijni-systemy/iii-pilir-doplnkove-penzijni-sporeni-a-p/vyvoj-penzijniho-pripojisteni) upravená do strojově čitelném formátu.
+Základní ukazatele vývoje penzijního připojištění a doplňkového penzijního spoření v České republice. Soubor obsahuje data zveřejňovaná na [webových stránkách ministerstva](https://mf.gov.cz/cs/financni-trh/soukrome-penzijni-systemy/iii-pilir-doplnkove-penzijni-sporeni-a-p/vyvoj-penzijniho-pripojisteni) upravená do strojově čitelném formátu.
 
 # Struktura
 

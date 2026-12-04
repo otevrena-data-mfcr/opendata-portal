@@ -1,5 +1,5 @@
 <style scoped>
-  @import "https://unpkg.com/@triply/yasgui/build/yasgui.min.css";
+  @import "https://unpkg.com/@triply/yasgui@4.2.28/build/yasgui.min.css";
 
   /* YASGUI has no dark mode: like Swagger UI, the box stays light in dark mode too, so its own
      colors keep their contrast (its tab labels were #555 on the dark page background) */
@@ -13,7 +13,7 @@
 
 <div id="yasgui" class="mb-5"></div>
 
-<script src="https://unpkg.com/@triply/yasgui/build/yasgui.min.js"></script>
+<script src="https://unpkg.com/@triply/yasgui@4.2.28/build/yasgui.min.js"></script>
 <script>
   const yasgui = new Yasgui(document.getElementById("yasgui"), {
     requestConfig: { endpoint: "{{include.url}}" },

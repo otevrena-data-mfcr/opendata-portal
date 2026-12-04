@@ -7,12 +7,12 @@ datasets:
 
 links:
   - title: Zprávy o účetních výkazech za Českou republiku 
-    url: https://www.mfcr.cz/cs/verejny-sektor/ucetnictvi-a-ucetnictvi-statu/ucetni-reforma-verejnych-financi-ucetnic/ucetni-vykaznictvi-statu/ucetni-vykazy-za-ceskou-republiku
+    url: https://mf.gov.cz/cs/dane-a-ucetnictvi/ucetnictvi/ucetni-reforma-verejnych-financi-ucetnic/ucetni-vykaznictvi-statu/ucetni-vykazy-za-ceskou-republiku
 ---
 
 # Otevřená data a Zprávy o účetních výkazech
 
-V rámci otevřených dat zpřístupňujeme pouze hlavní tabulková data. Celkové zprávy, včetně všech doprovodných materiálů, jsou k nalezení v sekci [Účetní výkazy za Českou republiku](https://www.mfcr.cz/cs/verejny-sektor/ucetnictvi-a-ucetnictvi-statu/ucetni-reforma-verejnych-financi-ucetnic/ucetni-vykaznictvi-statu/ucetni-vykazy-za-ceskou-republiku) na webových stránkách Ministerstva financí.
+V rámci otevřených dat zpřístupňujeme pouze hlavní tabulková data. Celkové zprávy, včetně všech doprovodných materiálů, jsou k nalezení v sekci [Účetní výkazy za Českou republiku](https://mf.gov.cz/cs/dane-a-ucetnictvi/ucetnictvi/ucetni-reforma-verejnych-financi-ucetnic/ucetni-vykaznictvi-statu/ucetni-vykazy-za-ceskou-republiku) na webových stránkách Ministerstva financí.
 
 # Popis
 
