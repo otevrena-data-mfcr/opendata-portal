@@ -6,14 +6,14 @@ datasets:
  - https://data.mf.gov.cz/lod/katalog/pocet-aktivnich-evidovanych-danovych-subjektu
 ---
 
-## Poznámky:
+# Poznámky
 
 - Ve sloupci 1 až 5 (D – H) jsou údaje o DS „aktivních vůči daňové správě“.
 - Ve sloupci 6 až 10 (I – M) jsou údaje o DS „ekonomicky aktivních ve sledovaném období“.
 - U řádků s mezisoučty (např. „DPH - CELKEM“) je unikátní počet DS z dílčích řádků.
 - Ve sloupci 4 a 9 (G a L) jsou DS typu „Z“ uvedeny pouze pro řádek 4 - DPH - ostatní.
 
-## Vysvětlivky:
+# Vysvětlivky
 
 - DS = daňový subjekt
 - Typ DS „F“ = daňový subjekt typu fyzická osoba,

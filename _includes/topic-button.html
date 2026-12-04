@@ -1,2 +1,6 @@
-{% assign topic = site.topics | where_exp:"item","item.slug == include.id" | first %}
-<a class="btn btn-success" href="{{topic.url}}">Více o tématu {{topic.title}} &rArr;</a>
+{%- comment -%}
+  Link to another Průvodce daty article as a button, in the article text:
+  {% include topic-button.html id="monitor" %}
+{%- endcomment -%}
+{%- assign topic = site.topics | where_exp:"item","item.slug == include.id" | first -%}
+<a class="button button--outline" href="{{ topic.url }}">Více o tématu {{ topic.title }} {% include icons/arrow-right.svg %}</a>
