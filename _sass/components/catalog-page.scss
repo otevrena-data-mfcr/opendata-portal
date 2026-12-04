@@ -13,3 +13,145 @@ $mobile: "(max-width: 760px)";
     padding: 24px 16px var(--section-pad-y-mobile);
   }
 }
+
+// --- The rest of a dataset's header (catalog 2.0, assets/scripts/catalog-page-header.js) ----
+// Below the perex in the page header: "Součást", facts, documentation, Průvodce daty
+// (design: proposal/design/navrh/Detail.dc.html)
+
+.catalog-header__part-of {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 14px;
+  @include type(label-medium);
+  color: var(--color-heading-alt);
+  text-decoration: none;
+  background: var(--color-bg-accent-soft);
+  border-radius: var(--radius-pill);
+
+  &:hover {
+    color: var(--color-heading-alt);
+    text-decoration: none;
+    background: var(--color-outline-hover);
+  }
+
+  .icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.catalog-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  @include type(body-medium);
+  color: var(--color-text-muted);
+
+  .button .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  @media #{$mobile} {
+    @include type(body-small);
+
+    .button {
+      width: 100%;
+    }
+  }
+}
+
+.catalog-header__fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  .icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+// As wide as the catalog's main column below (its metadata column 400 px + gap 40 px)
+.catalog-header__guide {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 20px;
+  color: var(--color-text);
+  text-decoration: none;
+  background: var(--color-card);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-box);
+  transition: box-shadow 0.15s, border-color 0.15s;
+
+  @media (min-width: 1001px) {
+    max-width: calc(100% - 440px);
+  }
+
+  &:hover {
+    color: var(--color-text);
+    text-decoration: none;
+    border-color: var(--color-link);
+    box-shadow: var(--shadow-card-hover);
+
+    .catalog-header__guide-title {
+      text-decoration: underline;
+    }
+  }
+
+  > .icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--color-link);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.catalog-header__guide-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-link);
+  background: var(--color-bg-accent-soft);
+  border-radius: 50%;
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.catalog-header__guide-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.catalog-header__guide-label {
+  @include type(body-small);
+  color: var(--color-text-muted);
+}
+
+.catalog-header__guide-title {
+  @include type(title-medium);
+  color: var(--color-heading-alt);
+}
