@@ -48,14 +48,8 @@ toc:
 collections_dir: collections
 
 collections:
-  organizations:
-    output: true
-  apps:
-    output: false
   api:
     output: true
-  posts:
-    output: false
   stories:
     output: true
     permalink: /navody-a-analyzy/:path/ # old /stories/... redirected in nginx.conf
@@ -66,12 +60,6 @@ collections:
     output: true
 
 defaults:
-  - scope:
-      path: ""
-      type: "posts"
-    values:
-      layout: "post"
-
   - scope:
       path: ""
       type: "api"
@@ -93,11 +81,3 @@ defaults:
       breadcrumbs:
         - title: Průvodce daty
           url: /pruvodce-daty/
-
-  - scope:
-      path: ""
-      type: "organizations"
-    values:
-      layout: "organization"
-
-

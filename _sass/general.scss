@@ -8,26 +8,3 @@ body {
 p {
   text-align: justify;
 }
-
-.btn {
-  .material-icons {
-    vertical-align: middle;
-  }
-}
-
-.loading {
-  animation: color-change 1s infinite;
-  animation-timing-function: ease-in-out;
-}
-
-@keyframes color-change {
-  0% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-  100% {
-    color: 1;
-  }
-}
