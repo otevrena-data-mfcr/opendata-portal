@@ -30,7 +30,7 @@
       <div class="home-hero__stats" id="home-stats">
         <div class="home-hero__stat">
           <span class="home-hero__stat-value" data-stat="datasets">–</span>
-          <span class="home-hero__stat-label" data-stat-label="datasets">datových sad</span>
+          <span class="home-hero__stat-label" data-stat-label="datasets">datových sad a řad</span>
         </div>
         <div class="home-hero__stat">
           <span class="home-hero__stat-value" data-stat="publishers">–</span>
@@ -79,7 +79,9 @@
       })
       .then(function (data) {
         set("datasets", data.datasets.toLocaleString("cs"));
-        setLabel("datasets", plural(data.datasets, "datová sada", "datové sady", "datových sad"));
+        // All datasets of the catalog, series included (the catalog's "Jednotlivé datové sady" has
+        // no series, so its number is lower)
+        setLabel("datasets", plural(data.datasets, "datová sada nebo řada", "datové sady a řady", "datových sad a řad"));
 
         set("publishers", data.publishers.toLocaleString("cs"));
         setLabel("publishers", plural(data.publishers, "organizace", "organizace", "organizací"));
