@@ -9,6 +9,13 @@ datasets:
   - https://monitor.statnipokladna.gov.cz/api/opendata/monitor/MONITOR
   - https://monitor.statnipokladna.gov.cz/api/opendata/monitor/soap
   - https://monitor.statnipokladna.gov.cz/api/opendata/monitor/ciselniky
+links:
+  - title: MONITOR Státní pokladny
+    description: Rozpočty a účetnictví státu, krajů a obcí
+    url: https://monitor.statnipokladna.gov.cz/
+  - title: Analytická část MONITORu
+    description: Dynamická analýza dat v nástroji pro reporting
+    url: https://monitor.statnipokladna.gov.cz/analyza/
 ---
 # Datové sady MONITORu
 
@@ -55,6 +62,6 @@ MONITOR je specializovaný informační portál Ministerstva financí, který um
 
 MONITOR dále zajišťuje zveřejňování účetních závěrek organizačních složek státu podle § 21 a zákona č. 563/1991 Sb., o účetnictví, ve znění pozdějších předpisů.
 
-Základní verze portálu byla spuštěna v květnu 2013. V prosinci 2013 byla zpřístupněna analytická část portálu, která umožňuje dynamickou analýzu dat pomocí pokročilého nástroje pro reporting.
+Základní verze portálu byla spuštěna v květnu 2013. V prosinci 2013 byla zpřístupněna [analytická část portálu](https://monitor.statnipokladna.gov.cz/analyza/), která umožňuje dynamickou analýzu dat pomocí pokročilého nástroje pro reporting. V roce 2020 byl spuštěn redesign portálu.
 
 Své dotazy a náměty můžete zasílat na adresu [infomonitor@mfcr.cz](mailto:infomonitor@mfcr.cz).
