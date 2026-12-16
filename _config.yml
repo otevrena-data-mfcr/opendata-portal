@@ -23,7 +23,7 @@ catalog:
     - "/assets/catalog/catalog.js"
   # Browsing starts with the dataset series (catalog 2.0)
   hide_child: "true"
-  contact_email: "otevrenadata@mfcr.cz"
+  contact_email: "otevrenadata@mf.gov.cz"
 
 # BUILD SETTINGS
 url: https://data.mf.gov.cz
