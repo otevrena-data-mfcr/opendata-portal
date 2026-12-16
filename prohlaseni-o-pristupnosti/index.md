@@ -37,7 +37,7 @@ Swagger UI a YASGUI jsou nástroje třetích stran vložené do portálu; jejich
 
 # Náhradní řešení
 
-Dokumentace REST API je k dispozici také jako strojově čitelné schéma OpenAPI na adrese [https://data.mf.gov.cz/api/v1](https://data.mf.gov.cz/api/v1). Dotazy na katalog datových sad lze posílat přímo na SPARQL endpoint [https://data.mf.gov.cz/lod/sparql](https://data.mf.gov.cz/lod/sparql) bez použití konzole a datové sady lze procházet v [Katalogu datových sad](/catalog). Pokud potřebujete obsah v jiné formě, napište nám na [otevrenadata@mf.gov.cz](mailto:otevrenadata@mf.gov.cz).
+Dokumentace REST API je k dispozici také jako strojově čitelné schéma OpenAPI na adrese [https://data.mf.gov.cz/api/v1](https://data.mf.gov.cz/api/v1). Dotazy na katalog datových sad lze posílat přímo na SPARQL endpoint [https://data.mf.gov.cz/lod/sparql](https://data.mf.gov.cz/lod/sparql) bez použití konzole a datové sady lze procházet v [Katalogu datových sad](/catalog). Pokud potřebujete obsah v jiné formě, napište nám na [otevrenadata@mfcr.cz](mailto:otevrenadata@mfcr.cz).
 
 # Vypracování prohlášení
 
@@ -45,7 +45,7 @@ Toto prohlášení bylo vypracováno dne 20. 11. 2026 na základě vlastního po
 
 # Zpětná vazba a kontaktní údaje
 
-Nedostatky v přístupnosti nebo žádost o zpřístupnění obsahu nám můžete poslat na [otevrenadata@mf.gov.cz](mailto:otevrenadata@mf.gov.cz).
+Nedostatky v přístupnosti nebo žádost o zpřístupnění obsahu nám můžete poslat na [otevrenadata@mfcr.cz](mailto:otevrenadata@mfcr.cz).
 {% comment %}
   The design leaves the address as a placeholder; this is the portal's contact address from the
   footer, which still has to be verified (HANDOFF.md, section 7).
