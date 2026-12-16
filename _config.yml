@@ -14,14 +14,16 @@ gateway_url: "https://data.mf.gov.cz/gateway/"
 uredni_deska_url: "https://data.mf.gov.cz/uredni-deska/uredni-deska.json"
 catalog_url: "/catalog"
 
-# The catalog component on /catalog (catalog/index.html): a pinned release from npm.
-# Local development against the catalog's dev server: _config_catalog_dev.yml.
+# The catalog component on /catalog (catalog/index.html): built from the opendata-catalog
+# repository in the Docker build (Dockerfile, CATALOG_REF), not from npm.
+# Local development (docker compose up) has no built catalog: run it with the catalog's
+# dev server, see _config_catalog_dev.yml.
 catalog:
   scripts:
-    - "https://cdn.jsdelivr.net/npm/@otevrena-data-mfcr/opendata-catalog@1.4.4/package/catalog.min.js"
-  # With catalog 2.0: "true" (browsing starts with the series) and the contact e-mail
-  hide_child: "false"
-  contact_email: ""
+    - "/assets/catalog/catalog.js"
+  # Browsing starts with the dataset series (catalog 2.0)
+  hide_child: "true"
+  contact_email: "otevrenadata@mfcr.cz"
 
 # BUILD SETTINGS
 url: https://data.mf.gov.cz

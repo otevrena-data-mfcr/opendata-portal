@@ -28,7 +28,7 @@ layout: main
     </template>
     <script src="/assets/scripts/catalog-page-header.js"></script>
     {%- for script in site.catalog.scripts %}
-    <script src="{{ script }}"></script>
+    <script src="{{ script }}{% unless script contains "://" %}?v={{ site.time | date: '%s' }}{% endunless %}"></script>
     {%- endfor %}
   </div>
 </section>
