@@ -67,4 +67,4 @@ Aplikační rozhraní (API) jsou poskytována bez záruky dostupnosti. Pokud na 
 
 # Kontakt
 
-S dotazy k podmínkám užití se obracejte na [otevrenadata@mfcr.cz](mailto:otevrenadata@mfcr.cz).
+S dotazy k podmínkám užití se obracejte na [otevrenadata@mf.gov.cz](mailto:otevrenadata@mf.gov.cz).
