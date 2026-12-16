@@ -11,4 +11,4 @@ catalog:
     - "http://localhost:4200/vendor.js"
     - "http://localhost:4200/main.js"
   hide_child: "true"
-  contact_email: "otevrenadata@mf.gov.cz"
+  contact_email: "otevrenadata@mfcr.cz"
