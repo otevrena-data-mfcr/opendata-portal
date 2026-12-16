@@ -5,7 +5,7 @@
   --color-bg: #ffffff; /* pozadí stránky (--bg-ffffff) */
   --color-bg-subtle: #f6f6f6; /* šedé sekce, např. Průvodce daty (--bg-f6f6f6) */
   --color-bg-tint: #f2f6fc; /* světle modré pruhy záhlaví stránek, filtry, boxy (--bg-f2f6fc) */
-  --color-bg-accent-soft: #e2eef8; /* štítky řady, počty v záložkách (--bg-e2eef8) */
+  --color-bg-accent-soft: #e2eef8; /* štítky souborů datových sad, počty v záložkách (--bg-e2eef8) */
   --color-bg-success-soft: #e2f6e3; /* zelené štítky (--bg-e2f6e3) */
   --color-bg-footer: #0c1838; /* patička (--bg-0c1838) */
   --color-card: #ffffff; /* karty na šedém pozadí (v tmavém režimu přebíjeno) */

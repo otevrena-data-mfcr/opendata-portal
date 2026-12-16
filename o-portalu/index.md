@@ -22,11 +22,7 @@ Portál je určen všem, kdo s daty pracují – zaměstnancům veřejné správ
 
 # Kdo portál provozuje
 
-Portál provozuje Ministerstvo financí České republiky. Projekt otevřených dat ministerstva běží od roku 2015 a výroční zprávu k němu vydává Centrální harmonizační jednotka. Za obsah jednotlivých datových sad odpovídají věcně příslušné útvary ministerstva a resortní organizace.
-{% comment %}
-  MF to verify: which unit runs the portal and the project (the annual report is issued by the
-  Centrální harmonizační jednotka; a 2014 directive named Odbor 33 as the catalogue administrator).
-{% endcomment %}
+Portál provozuje Ministerstvo financí České republiky, konkrétně odbor 47 – Centrální harmonizační jednotka. Projekt otevřených dat ministerstva běží od roku 2015 a odbor k němu každý rok vydává výroční zprávu. Za obsah jednotlivých datových sad odpovídají věcně příslušné útvary ministerstva a resortní organizace.
 
 # Výroční zprávy a publikační plán
 
@@ -40,8 +36,9 @@ Každý rok ministerstvo vydává výroční zprávu k otevřeným datům a publ
 # Kontakt
 
 Ministerstvo financí ČR<br>
+Odbor 47 – Centrální harmonizační jednotka<br>
 Letenská 15, 118 10 Praha 1<br>
-[otevrenadata@mf.gov.cz](mailto:otevrenadata@mf.gov.cz)
+[otevrenadata@mfcr.cz](mailto:otevrenadata@mfcr.cz)
 {% comment %}
   The e-mail address comes from the design and still has to be verified (HANDOFF.md, section 7).
 {% endcomment %}
