@@ -64,4 +64,4 @@ MONITOR dále zajišťuje zveřejňování účetních závěrek organizačních
 
 Základní verze portálu byla spuštěna v květnu 2013. V prosinci 2013 byla zpřístupněna [analytická část portálu](https://monitor.statnipokladna.gov.cz/analyza/), která umožňuje dynamickou analýzu dat pomocí pokročilého nástroje pro reporting. V roce 2020 byl spuštěn redesign portálu.
 
-Své dotazy a náměty můžete zasílat na adresu [infomonitor@mfcr.cz](mailto:infomonitor@mfcr.cz).
+Své dotazy a náměty můžete zasílat na adresu [infomonitor@mf.gov.cz](mailto:infomonitor@mf.gov.cz).
