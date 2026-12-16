@@ -18,10 +18,10 @@ catalog_url: "/catalog"
 # Local development against the catalog's dev server: _config_catalog_dev.yml.
 catalog:
   scripts:
-    - "https://cdn.jsdelivr.net/npm/@otevrena-data-mfcr/opendata-catalog@1.4.4/package/catalog.min.js"
-  # With catalog 2.0: "true" (browsing starts with the series) and the contact e-mail
-  hide_child: "false"
-  contact_email: ""
+    - "https://cdn.jsdelivr.net/npm/@otevrena-data-mfcr/opendata-catalog@2.0.0/package/catalog.js"
+  # Browsing starts with the dataset series (catalog 2.0)
+  hide_child: "true"
+  contact_email: "otevrenadata@mfcr.cz"
 
 # BUILD SETTINGS
 url: https://data.mf.gov.cz
