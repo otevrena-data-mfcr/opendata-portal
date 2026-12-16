@@ -1,0 +1,32 @@
+# Footer link columns (proposal/design/HANDOFF.md, section 4). The contact column is in
+# _includes/footer.html. URLs marked "planned" don't exist yet; they come with the new pages.
+# Keep the "Portál" links in sync with _data/navigation.yml.
+- title: Portál
+  links:
+    - title: Katalog datových sad
+      url: /catalog # planned: /katalog
+    - title: Průvodce daty
+      url: /pruvodce-daty/
+    - title: Návody a analýzy
+      url: /navody-a-analyzy
+    - title: API
+      url: /api
+
+# Lead to the system's detail page on the portal (article template), not directly to the system
+- title: Informační systémy
+  links:
+    - title: ARES
+      url: /pruvodce-daty/ares/
+    - title: MONITOR
+      url: /pruvodce-daty/monitor/
+    - title: Registr dotací
+      url: /pruvodce-daty/dotace/
+    - title: Faktury a smlouvy
+      url: /pruvodce-daty/hospodareni-mf/
+
+- title: O portálu
+  links:
+    - title: Aktuální stav služeb
+      url: settings.status_url # external status page (_data/settings.yml); final target still to be decided
+    - title: Mapa stránek
+      url: /mapa-stranek/

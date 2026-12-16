@@ -7,9 +7,9 @@ datasets:
 
 links:
   - title: Makroekonomická predikce na webu MF
-    url: https://www.mfcr.cz/cs/rozpoctova-politika/makroekonomika/makroekonomicka-predikce/2023
+    url: https://mf.gov.cz/cs/rozpoctova-politika/makroekonomika/makroekonomicka-predikce/2023
   - title: Konvergenční program ČR
-    url: https://www.mfcr.cz/cs/rozpoctova-politika/makroekonomika/konvergencni-program/2023
+    url: https://mf.gov.cz/cs/rozpoctova-politika/makroekonomika/fiskalne-strukturalni-plan-a-konvergencni-program/2023
 ---
 
 # Čistá pozice ČR vůči EU

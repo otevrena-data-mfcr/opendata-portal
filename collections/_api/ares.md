@@ -17,9 +17,9 @@ Součástí informačního systému ARES je i API rozhraní pro vyhledání subj
  
 Služby si můžete vyzkoušet ve [Swagger UI](https://ares.gov.cz/swagger-ui/)
 
-[ARES - Technická dokumentace Katalog veřejných služeb - CZ](https://www.mfcr.cz/assets/attachments/2023-08-01_ARES-Technicka-dokumentace-Katalog-verejnych-sluzeb_v06.pdf)
+[ARES - Technická dokumentace Katalog veřejných služeb - CZ](https://mf.gov.cz/assets/attachments/2023-08-01_ARES-Technicka-dokumentace-Katalog-verejnych-sluzeb_v08.pdf)
 
-[ARES - Technical documentation Catalog of public services - ENG](https://www.mfcr.cz/assets/attachments/2024-02-16_ARES-Technical-documentation-Catalog-of-public-services.pdf)
+[ARES - Technical documentation Catalog of public services - ENG](https://mf.gov.cz/assets/attachments/2024-02-16_ARES-Technical-documentation-Catalog-of-public-services_v03.pdf)
 
 [JSON příloha AresRestApi](https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/v3/api-docs)
 

@@ -1,0 +1,28 @@
+// Shared mixins (no CSS output on their own).
+
+// Clickable card: shadow on hover, in dark mode a 2 px outline instead (tokens README).
+@mixin card-hover {
+  transition: box-shadow 0.15s;
+
+  &:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  [data-theme="dark"] &:hover {
+    box-shadow: 0 0 0 2px var(--color-hover-line);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// Arrow icon that moves slightly to the right when its card is hovered.
+// Apply to the icon; move it with transform: translateX(4px) in the card's :hover rule.
+@mixin arrow-nudge-transition {
+  transition: transform 0.15s;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

@@ -1,0 +1,36 @@
+# Homepage content selection (proposal/design/navrh/Main.dc.html).
+
+# "Průvodce daty" section: topics shown as cards, in this order
+# (file names in collections/_topics, without .md). Title, description, dataset count and
+# icon come from the topic itself and _data/topic_icons.yml.
+guide:
+  - hospodareni-statu
+  - hospodareni-mf
+  - hospodareni-obci
+  - dotace
+  - ares
+  - budovy
+  - eet
+  - fond-privatizace
+  - hazard
+
+# "Informační systémy" section. Texts are from the design. The cards lead to the system's
+# detail on the portal (articles in Průvodce daty).
+systems:
+  - title: ARES
+    description: Administrativní registr ekonomických subjektů
+    url: /pruvodce-daty/ares/
+  - title: MONITOR
+    description: Rozpočty a hospodaření státu, krajů a obcí
+    url: /pruvodce-daty/monitor/
+  - title: Registr dotací
+    description: Přehled poskytnutých dotací a návratných finančních výpomocí
+    url: /pruvodce-daty/dotace/
+  - title: Faktury a smlouvy
+    description: Zveřejněné faktury, smlouvy a objednávky ministerstva
+    url: /pruvodce-daty/hospodareni-mf/
+
+# "Naposledy aktualizované datové sady" section: number of rows and the period for the count.
+updates:
+  limit: 6
+  days: 30

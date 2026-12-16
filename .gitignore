@@ -2,3 +2,6 @@ data
 
 .jekyll-cache
 _site
+.DS_Store
+stats/stats.json
+stats/distributions.json

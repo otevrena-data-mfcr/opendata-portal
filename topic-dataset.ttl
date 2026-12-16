@@ -16,9 +16,11 @@
 
 {% endfor %}
 
-# DATASET THEME AND DOCUMENTATION LINKS 
+# DATASET THEME AND DOCUMENTATION LINKS
+# The theme IRIs (/topics/...) are identifiers and must not change; foaf:page is the
+# human-readable article, which moved to /pruvodce-daty/... with the redesign.
 {% for topic in site.topics %}{% for dataset in topic.datasets %}<{{dataset}}>
   dcat:theme <{{site.site_url}}/topics/{{topic.slug}}> ;
-  foaf:page <{{site.site_url}}/topics/{{topic.slug}}> .
+  foaf:page <{{site.site_url}}{{topic.url}}> .
 
 {% endfor %}{% endfor %}

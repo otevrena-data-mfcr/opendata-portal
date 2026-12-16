@@ -1,5 +1,5 @@
 ---
-title: Centrální registr dotací (CEDR III) - SPARQL Endpoint
+title: Centrální registr dotací (CEDR III) – SPARQL Endpoint
 description: Data o dotacích ze systému CEDR III ve formátu linked data. Protokol pro dotazování se řídí specifikací SPARQL 1.1.
 ---
 

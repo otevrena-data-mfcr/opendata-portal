@@ -33,7 +33,7 @@ Veřejnými rejstříky právnických a fyzických osob se podle § 1 tohoto zá
 
 ## Upozornění k obsahu otevřených dat
 
- - data lze využívat v souladu s [podmínkami provozu IS ARES](http://wwwinfo.mfcr.cz/ares/ares_podminky.html.cz),
+ - data lze využívat v souladu s [podmínkami provozu IS ARES](https://mf.gov.cz/cs/ministerstvo/informacni-systemy/ares),
  - Ministerstvo financí není tvůrcem dat a nenese zodpovědnost za jejich úplné, správné a včasné předání,
  - Ministerstvo financí si z provozních či jiných důvodů vyhrazuje právo dočasně omezit přístup k datům,a to i bez předchozího upozornění,
  - Ministerstvo financí se zříká odpovědnosti za škody způsobené dalším užitím dat,jakož i odpovědnosti za škody způsobené případnými chybami, které by data mohla obsahovat, neboť není jejich tvůrcem,
@@ -56,9 +56,9 @@ Součástí informačního systému ARES je i API rozhraní pro vyhledání subj
  
 Služby si můžete vyzkoušet ve [Swagger UI](https://ares.gov.cz/swagger-ui/)
 
-[ARES - Technická dokumentace Katalog veřejných služeb - CZ](https://www.mfcr.cz/assets/attachments/2023-08-01_ARES-Technicka-dokumentace-Katalog-verejnych-sluzeb_v06.pdf)
+[ARES - Technická dokumentace Katalog veřejných služeb - CZ](https://mf.gov.cz/assets/attachments/2023-08-01_ARES-Technicka-dokumentace-Katalog-verejnych-sluzeb_v08.pdf)
 
-[ARES - Technical documentation Catalog of public services - ENG](https://www.mfcr.cz/assets/attachments/2024-02-16_ARES-Technical-documentation-Catalog-of-public-services.pdf)
+[ARES - Technical documentation Catalog of public services - ENG](https://mf.gov.cz/assets/attachments/2024-02-16_ARES-Technical-documentation-Catalog-of-public-services_v03.pdf)
 
 [JSON příloha AresRestApi](https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/v3/api-docs)
 

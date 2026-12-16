@@ -11,7 +11,7 @@ datasets:
 
 links:
   - title: Webové rozhraní Registru dotací
-    url: https://red.financnisprava.cz/
+    url: https://red.fs.gov.cz/
 ---
 
 # Registr dotací

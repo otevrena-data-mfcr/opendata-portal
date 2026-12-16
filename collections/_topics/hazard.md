@@ -1,6 +1,6 @@
 ---
 title: Hazard
-description: Přehledy povolených zařízení
+description: Přehledy povolených herních zařízení
 
 datasets:
   - https://data.mf.gov.cz/lod/katalog/prehled-povolenych-technickych-hernich-zarizeni

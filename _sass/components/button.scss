@@ -1,0 +1,68 @@
+// Buttons from the proposal (primary and outline). Named .button so they don't clash with
+// Bootstrap's .btn. Uses only tokens from tokens.css. Works on <a> and <button>.
+
+.button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px; // touch target
+  margin: 0;
+  padding: 0 20px;
+  @include type(label-large);
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  .icon {
+    flex: none;
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.button--large {
+  min-height: 56px;
+  padding: 0 28px;
+  @include type(title-medium);
+}
+
+.button--primary {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+
+  &:hover {
+    color: var(--color-on-primary);
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+  }
+}
+
+.button--outline {
+  color: var(--color-link);
+  background: var(--color-bg);
+  border-color: var(--color-link);
+
+  &:hover {
+    color: var(--color-link);
+    background: var(--color-outline-hover);
+  }
+
+  &.button--large {
+    padding: 0 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

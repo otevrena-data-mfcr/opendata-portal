@@ -1,0 +1,126 @@
+// Messages after gov-message of the gov.cz design system 4.7 (variant "subtle"): a light
+// background, a 4 px stripe at the start and an icon in the status color.
+//
+//   <p class="message message--info">…</p>      info (blue)      icon info-circle
+//   <p class="message message--success">…</p>   success (green)  icon check-circle-fill
+//   <p class="message message--warning">…</p>   warning (yellow) icon exclamation-triangle-fill
+//   <p class="message message--error">…</p>     error (red)      icon exclamation-lg
+//   <p class="message message--neutral">…</p>   neutral (grey)   icon info-circle
+//   + message--loading: the spinner element inside replaces the icon (loading.js)
+//
+// The stripe and the icon are drawn with ::before / ::after (icon as a CSS mask in the
+// status color), so any element works: p, li, blockquote. Colors: --message-* tokens.
+
+.message {
+  --message-bg: var(--message-info-bg);
+  --message-accent: var(--message-info-accent);
+  --message-icon: url("/assets/images/icons/info-circle.svg");
+
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 16px 16px 16px 46px; // 16 px + 18 px icon + 12 px gap
+  overflow: hidden;
+  @include type(body-medium);
+  color: var(--color-text);
+  text-align: left;
+  list-style: none;
+  background: var(--message-bg);
+  border: 0;
+  border-radius: var(--radius-message);
+
+  // Stripe at the start
+  &::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 4px;
+    content: "";
+    background: var(--message-accent);
+  }
+
+  // Icon, vertically centered on the first line (24 px line height)
+  &::after {
+    position: absolute;
+    top: 19px;
+    left: 16px;
+    width: 18px;
+    height: 18px;
+    content: "";
+    background: var(--message-accent);
+    -webkit-mask: var(--message-icon) center / contain no-repeat;
+    mask: var(--message-icon) center / contain no-repeat;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  // Links in the text color (gov-message)
+  a {
+    color: inherit;
+    font-weight: 500;
+    text-decoration: underline;
+
+    &:hover {
+      color: inherit;
+      text-decoration-thickness: 2px;
+    }
+  }
+}
+
+// In articles .prose a would win; keep the text color there too
+.prose .message a,
+.prose blockquote a {
+  color: inherit;
+}
+
+.message--info {
+  --message-bg: var(--message-info-bg);
+  --message-accent: var(--message-info-accent);
+  --message-icon: url("/assets/images/icons/info-circle.svg");
+}
+
+.message--success {
+  --message-bg: var(--message-success-bg);
+  --message-accent: var(--message-success-accent);
+  --message-icon: url("/assets/images/icons/check-circle-fill.svg");
+}
+
+.message--warning {
+  --message-bg: var(--message-warning-bg);
+  --message-accent: var(--message-warning-accent);
+  --message-icon: url("/assets/images/icons/exclamation-triangle-fill.svg");
+}
+
+.message--error {
+  --message-bg: var(--message-error-bg);
+  --message-accent: var(--message-error-accent);
+  --message-icon: url("/assets/images/icons/exclamation-lg.svg");
+}
+
+.message--neutral {
+  --message-bg: var(--message-neutral-bg);
+  --message-accent: var(--message-neutral-accent);
+  --message-icon: url("/assets/images/icons/info-circle.svg");
+}
+
+// Loading: the gov.cz spinner (an element inside, see loading.js) takes the icon's place
+.message--loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 16px;
+
+  &::after {
+    content: none;
+  }
+
+  .loader {
+    width: 18px;
+    height: 18px;
+    color: var(--message-accent);
+  }
+}

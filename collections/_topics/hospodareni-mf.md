@@ -19,7 +19,7 @@ toc: false
 
 Resort ministerstva financí je tvořen šesti organizacemi: Ministerstvem financí (MF), Generálním finančním ředitelstvím (GFŘ), Generálním ředitelstvím cel (GŘC), Úřadem pro zastupování státu ve věcech majetkových (ÚZSVM), Finančním analytickým úřadem (FAÚ) a Kanceláří finančního arbitra (KFA). Tato stránka se zabývá hospodařením pouze resortní organizace Ministerstvo financí.
 
-Jednotlivé organizace resortu Ministerstva financí jsou samostatnými účetními jednotkami a mají tedy částečně odlišné vedení faktur a smluv. V současnosti se snažíme o sjednocení exportů otevření dat dle [otevřené formální normy pro zveřejňování faktur](https://ofn.gov.cz/faktury/draft) Ministerstva vnitra. Tato norma je ale stále ve fázi draftu a tak se exporty budou bohužel ještě pravděpodobně měnit.
+Jednotlivé organizace resortu Ministerstva financí jsou samostatnými účetními jednotkami a mají tedy částečně odlišné vedení faktur a smluv. V současnosti se snažíme o sjednocení exportů otevření dat dle [otevřené formální normy pro zveřejňování faktur](https://ofn.gov.cz/faktury/draft/) Ministerstva vnitra. Tato norma je ale stále ve fázi draftu a tak se exporty budou bohužel ještě pravděpodobně měnit.
 
 # Přehled smluv MF
 Přehled platných i neplatných smluv, které uzavřelo ministerstvo financí.

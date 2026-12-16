@@ -1,0 +1,25 @@
+// Data format tags (CSV, JSON, PDF…), tokens README "Štítky formátů dat".
+// The color only supplements the text; groups: tables / machine-readable / documents.
+
+.format-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  @include type(label-small);
+  line-height: 18px;
+  border-radius: var(--radius-tag);
+}
+
+.format-tag--table {
+  color: var(--fmt-table-fg);
+  background: var(--fmt-table-bg);
+}
+
+.format-tag--machine {
+  color: var(--fmt-machine-fg);
+  background: var(--fmt-machine-bg);
+}
+
+.format-tag--doc {
+  color: var(--fmt-doc-fg);
+  background: var(--fmt-doc-bg);
+}

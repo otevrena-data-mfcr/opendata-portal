@@ -1,0 +1,25 @@
+{%- comment -%}
+  Homepage section "Informační systémy": cards from _data/frontpage.yml (systems).
+  Cards lead to the system's detail page on the portal, not directly to the system
+  (HANDOFF.md, section 5).
+{%- endcomment -%}
+<section class="home-section home-section--tint" aria-labelledby="informacni-systemy">
+  <div class="home-section__inner">
+    <div class="home-section__header">
+      <div class="home-section__heading">
+        <h2 class="home-section__title" id="informacni-systemy">Informační systémy</h2>
+        <p class="home-section__intro">Samostatné aplikace Ministerstva financí, ve kterých můžete data vyhledávat a procházet přímo</p>
+      </div>
+    </div>
+
+    <div class="system-grid">
+      {% for system in site.data.frontpage.systems -%}
+      <a href="{{ system.url }}" class="system-card">
+        <span class="system-card__title">{{ system.title }}</span>
+        <span class="system-card__desc">{{ system.description }}</span>
+        <span class="system-card__action">Více o službě{% include icons/arrow-right.svg %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

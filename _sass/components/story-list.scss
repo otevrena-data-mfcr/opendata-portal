@@ -1,0 +1,232 @@
+// Návody a analýzy list (stories/index.html, _includes/story-row.html).
+// Uses only tokens from tokens.css. Rows have a fixed height (HANDOFF.md: 156 px, mobile 232 px)
+// so the list reads as an even grid; the title is one line (two on mobile), the description two.
+
+$mobile: "(max-width: 760px)";
+
+.story-list {
+  background: var(--color-bg);
+}
+
+.story-list__inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 32px 24px var(--section-pad-y);
+
+  @media #{$mobile} {
+    padding: 24px 16px var(--section-pad-y-mobile);
+  }
+}
+
+// --- Type filter ----------------------------------------------------------------------
+.story-filter {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.story-filter__button {
+  min-height: 44px; // touch target (the prototype has 40 px)
+  margin: 0;
+  padding: 0 16px;
+  @include type(label-medium);
+  color: var(--color-link);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover {
+    background: var(--color-outline-hover);
+  }
+
+  &:focus-visible {
+    border-radius: var(--radius-pill);
+  }
+
+  &[aria-pressed="true"] {
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// --- List -----------------------------------------------------------------------------
+.story-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li[hidden] {
+    display: none;
+  }
+}
+
+.story-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 156px;
+  padding: 20px 24px;
+  color: var(--color-text);
+  text-decoration: none;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  @include card-hover;
+
+  &:hover {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    border-radius: var(--radius-card);
+  }
+
+  > .story-row__side > .icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--color-link);
+    @include arrow-nudge-transition;
+  }
+
+  &:hover > .story-row__side > .icon {
+    transform: translateX(4px);
+  }
+
+  @media #{$mobile} {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    height: 232px;
+    padding: 16px;
+  }
+}
+
+.story-row__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.story-row__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 24px;
+  overflow: hidden;
+  @include type(body-small);
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+}
+
+.story-row__byline {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.story-row__title {
+  height: 27px;
+  overflow: hidden;
+  @include type(title-large);
+  line-height: 27px;
+  color: var(--color-heading-alt);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  @media #{$mobile} {
+    display: -webkit-box;
+    height: 48px;
+    font-size: var(--fs-18);
+    line-height: 24px;
+    white-space: normal;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+}
+
+.story-row__desc {
+  display: -webkit-box;
+  height: 48px;
+  overflow: hidden;
+  @include type(body-medium);
+  line-height: 24px;
+  color: var(--color-text-muted);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.story-row__side {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+
+  @media #{$mobile} {
+    justify-content: space-between;
+  }
+}
+
+.story-row__tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  width: 184px;
+
+  @media #{$mobile} {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: auto;
+    overflow: hidden;
+  }
+}
+
+// --- Type pill (Návod blue, Analýza green) --------------------------------------------
+.story-type {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  @include type(label-medium);
+  border-radius: var(--radius-pill);
+
+  .icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.story-type--navod {
+  color: var(--color-heading-alt);
+  background: var(--color-bg-accent-soft);
+}
+
+.story-type--analyza {
+  color: var(--color-success);
+  background: var(--color-bg-success-soft);
+}

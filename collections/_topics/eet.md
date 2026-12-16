@@ -9,7 +9,7 @@ datasets:
 links:
   - title: Kontroly v oblasti EET v PDF
     description: Kontroly v letech 2017 - 2020
-    url: https://www.celnisprava.cz/cz/statistiky/eet/Stranky/default.aspx
+    url: https://celnisprava.gov.cz/cz/statistiky/eet/Stranky/default.aspx
 ---
 
 # Kontroly v oblasti EET

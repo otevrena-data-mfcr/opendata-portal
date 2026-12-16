@@ -3,8 +3,8 @@ title: Hospodaření státu
 description: Informace o hospodaření České republiky
 
 links:
-  - title: Majetek státu na webu MF
-    url: https://www.mfcr.cz/cs/verejny-sektor/majetek-statu
+  - title: Majetkové účasti státu na webu MF
+    url: https://mf.gov.cz/cs/kontrola-a-regulace/majetek-statu/majetkove-ucasti
 ---
 
 # Finanční a rozpočtové výkazy v MONITORu
