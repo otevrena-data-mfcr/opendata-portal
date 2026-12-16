@@ -38,14 +38,14 @@
   <link rel="preload" href="/assets/fonts/roboto/roboto-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/roboto/roboto-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/assets/styles/tokens.css">
-  <link rel="stylesheet" href="/assets/styles/style.css">
+  <link rel="stylesheet" href="/assets/styles/tokens.css?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="/assets/styles/style.css?v={{ site.time | date: '%s' }}">
 
-  <script src="/assets/scripts/loading.js"></script>
-  <script src="/assets/scripts/theme.js"></script>
-  <script src="/assets/scripts/site-header.js"></script>
-  <script src="/assets/scripts/external-links.js"></script>
-  <script src="/assets/scripts/scrollable-regions.js"></script>
+  <script src="/assets/scripts/loading.js?v={{ site.time | date: '%s' }}"></script>
+  <script src="/assets/scripts/theme.js?v={{ site.time | date: '%s' }}"></script>
+  <script src="/assets/scripts/site-header.js?v={{ site.time | date: '%s' }}"></script>
+  <script src="/assets/scripts/external-links.js?v={{ site.time | date: '%s' }}"></script>
+  <script src="/assets/scripts/scrollable-regions.js?v={{ site.time | date: '%s' }}"></script>
 
 </head>
 
@@ -53,19 +53,4 @@
 
   {{ content }}
 
-  <!-- Matomo -->
-  <script type="text/javascript">
-    var _paq = window._paq = window._paq || [];
-    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-    _paq.push(['trackPageView']);
-    _paq.push(['enableLinkTracking']);
-    (function () {
-      var u = "{{site.site_url}}/admin/matomo/";
-      _paq.push(['setTrackerUrl', u + 'matomo.php']);
-      _paq.push(['setSiteId', '1']);
-      var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
-      g.type = 'text/javascript'; g.async = true; g.src = u + 'matomo.js'; s.parentNode.insertBefore(g, s);
-    })();
-  </script>
-  <!-- End Matomo Code -->
 </body>

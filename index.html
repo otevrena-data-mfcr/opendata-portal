@@ -7,5 +7,9 @@ redirect_from:
 
 {% include frontpage/hero.html %}
 {% include frontpage/guide.html %}
-{% include frontpage/updates.html %}
+{% comment %}
+  "Naposledy aktualizované datové sady" is hidden until the catalog has correct modification
+  dates (dct:modified). To show it again, remove this comment block.
+{% endcomment %}
+{% comment %}{% include frontpage/updates.html %}{% endcomment %}
 {% include frontpage/systems.html %}

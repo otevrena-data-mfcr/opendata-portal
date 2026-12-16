@@ -38,7 +38,7 @@ Každý rok ministerstvo vydává výroční zprávu k otevřeným datům a publ
 Ministerstvo financí ČR<br>
 Odbor 47 – Centrální harmonizační jednotka<br>
 Letenská 15, 118 10 Praha 1<br>
-[otevrenadata@mfcr.cz](mailto:otevrenadata@mfcr.cz)
+[otevrenadata@mf.gov.cz](mailto:otevrenadata@mf.gov.cz)
 {% comment %}
   The e-mail address comes from the design and still has to be verified (HANDOFF.md, section 7).
 {% endcomment %}
