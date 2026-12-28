@@ -200,14 +200,18 @@ $mobile: "(max-width: 760px)";
   list-style: none;
 }
 
-// Dataset box (title from SPARQL, informative format tags, no direct download)
+// Dataset box (title from SPARQL, informative format tags, no direct download).
+// The whole box is clickable, like the other cards: the title link stretches over it (::after),
+// so screen readers still read just the title. Hover shadow as on .side-card.
 .dataset-box {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding: 20px;
   background: var(--color-bg-tint);
   border-radius: var(--radius-card);
+  @include card-hover;
 }
 
 .dataset-box__title {
@@ -222,7 +226,25 @@ $mobile: "(max-width: 760px)";
 
   &:hover {
     color: var(--color-heading-alt);
-    text-decoration: underline;
+    text-decoration: none;
+  }
+
+  // The click area: the whole box
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    border-radius: var(--radius-card);
+  }
+
+  // Keyboard focus around the whole box, not just the title
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
   }
 
   .icon {
