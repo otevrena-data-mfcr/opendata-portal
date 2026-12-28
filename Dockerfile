@@ -1,7 +1,7 @@
 # The catalog component (opendata-catalog repository), built from a pinned commit instead of an
 # npm release. Update: the commit of the catalog's release (e.g. its master after a merge).
 FROM node:24 as catalog
-ARG CATALOG_REF=3f0e4234743ecdaebfa14178ff09741333aa4e01
+ARG CATALOG_REF=e616946324c3342dfd45f53cea7bb3ed554940f9
 WORKDIR /src
 RUN curl -fsSL "https://codeload.github.com/otevrena-data-mfcr/opendata-catalog/tar.gz/${CATALOG_REF}" \
     | tar xz --strip-components=1
