@@ -9,6 +9,10 @@
 
   var SITE_HOST = new URL("{{ site.site_url }}").hostname; // data.mf.gov.cz
   var NOTE = " (otevře se v novém okně)";
+  // The note is for screen readers only. Hidden by an inline style, not only by the class: the
+  // portal's CSS doesn't reach links inside the catalog's shadow DOM, where it showed up.
+  var HIDDEN = "position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;" +
+    "clip:rect(0,0,0,0);white-space:nowrap;border:0";
 
   function isExternal(link) {
     if (!link.href || link.hasAttribute("download")) return false;
@@ -39,6 +43,7 @@
     } else {
       var span = document.createElement("span");
       span.className = "visually-hidden";
+      span.style.cssText = HIDDEN;
       span.textContent = NOTE;
       link.appendChild(span);
     }
