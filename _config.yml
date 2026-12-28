@@ -1,6 +1,8 @@
 # SITE METADATA
 title: Portál otevřených dat Ministerstva financí
 title_short: Otevřená data MFČR
+# Site name for search engines (og:site_name and WebSite structured data, _layouts/basic.html)
+site_name: Portál otevřených dat MF
 description: Otevřená data Ministerstva financí
 email: ales.petrak@mfcr.cz
 
